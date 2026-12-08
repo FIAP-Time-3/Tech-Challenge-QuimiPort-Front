@@ -1,0 +1,57 @@
+BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+
+if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "dev" ]; then
+  echo ""
+  echo "[BLOQUEADO] Commit direto na branch '$BRANCH' nao e permitido."
+  echo "Crie uma branch a partir de 'dev' e abra um Pull Request:"
+  echo "  git checkout dev && git pull origin dev"
+  echo "  git checkout -b feat/<numero-da-issue>-descricao"
+  echo ""
+  exit 1
+fi
+
+node --input-type=module -e "
+import { execFileSync } from 'node:child_process';
+
+const raw = execFileSync('git', [
+  'diff',
+  '--cached',
+  '--name-only',
+  '-z',
+  '--diff-filter=ACMR',
+]).toString('utf8');
+
+const files = raw.split('\0').filter(Boolean);
+const prettierFiles = files.filter((f) =>
+  /\.(ts|tsx|js|jsx|mjs|json|css|md|yml|yaml)$/i.test(f),
+);
+const eslintFiles = files.filter((f) => /\.(ts|tsx|js|jsx|mjs)$/i.test(f));
+
+if (prettierFiles.length > 0) {
+  try {
+    execFileSync(
+      process.execPath,
+      ['./node_modules/prettier/bin/prettier.cjs', '--check', ...prettierFiles],
+      { stdio: 'inherit' },
+    );
+  } catch {
+    console.error('\n[ERRO] Arquivos fora do padrao de formatacao encontrados.');
+    console.error('Execute \"npm run format\" antes de commitar.\n');
+    process.exit(1);
+  }
+}
+
+if (eslintFiles.length > 0) {
+  try {
+    execFileSync(
+      process.execPath,
+      ['./node_modules/eslint/bin/eslint.js', ...eslintFiles],
+      { stdio: 'inherit' },
+    );
+  } catch {
+    console.error('\n[ERRO] Erros de lint encontrados nos arquivos staged.');
+    console.error('Corrija os apontamentos antes de commitar.\n');
+    process.exit(1);
+  }
+}
+"
