@@ -1,3 +1,5 @@
+'use client';
+
 import { useId, useState } from 'react';
 import ConfirmButton from '@/shared/components/feedback/ConfirmButton';
 import { Label } from '@/shared/components/ui/label';

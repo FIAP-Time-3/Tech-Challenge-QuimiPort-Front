@@ -1,3 +1,5 @@
+'use client';
+
 import { Feedback, LoadingState } from '@/shared/components/feedback/Feedback';
 import { Title } from '@/shared/components/layout/Title';
 import { Boxes, FlaskConical, Ship, CircleAlert } from 'lucide-react';

@@ -1,6 +1,8 @@
+'use client';
+
 import type { LucideIcon } from 'lucide-react';
 import { useEffect } from 'react';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import { X } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/shared/components/ui/sheet';
@@ -22,6 +24,7 @@ interface SideNavigationProps {
   items: SideNavigationItem[];
   mobileOpen?: boolean;
   onMobileClose?: () => void;
+  onNavigate?: (href: string) => void;
 }
 
 function SideNavigation({
@@ -32,6 +35,7 @@ function SideNavigation({
   items,
   mobileOpen = false,
   onMobileClose,
+  onNavigate,
 }: SideNavigationProps) {
   useEffect(() => {
     const query = window.matchMedia('(min-width: 1024px)');
@@ -46,8 +50,11 @@ function SideNavigation({
     return (
       <Link
         key={item.href}
-        to={item.href}
-        onClick={onMobileClose}
+        href={item.href}
+        onClick={() => {
+          onNavigate?.(item.href);
+          onMobileClose?.();
+        }}
         aria-current={item.active ? 'page' : undefined}
         className={`flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${item.active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'}`}
       >
@@ -60,8 +67,11 @@ function SideNavigation({
   const content = (
     <>
       <Link
-        to={brandHref}
-        onClick={onMobileClose}
+        href={brandHref}
+        onClick={() => {
+          onNavigate?.(brandHref);
+          onMobileClose?.();
+        }}
         className="flex h-[76px] shrink-0 items-center gap-3 border-b border-sidebar-border px-6"
       >
         <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">

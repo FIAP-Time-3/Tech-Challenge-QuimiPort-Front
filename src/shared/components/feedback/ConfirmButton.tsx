@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import { Feedback } from './Feedback';
 import { Button } from '@/shared/components/ui/button';

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 import { FlaskConical, LockKeyhole } from 'lucide-react';
 import { Badge } from '@/shared/components/ui/badge';
 import {
@@ -34,7 +35,7 @@ export default function AuthLayout({
           className="pointer-events-none absolute right-0 bottom-0 left-0 h-1/2 bg-gradient-to-t from-black/10 to-transparent"
         />
 
-        <a href="/" className="relative z-10 flex w-fit items-center gap-3">
+        <Link href="/" className="relative z-10 flex w-fit items-center gap-3">
           <span className="flex size-11 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20">
             <FlaskConical className="size-5" aria-hidden="true" />
           </span>
@@ -46,7 +47,7 @@ export default function AuthLayout({
               gestão portuária
             </span>
           </span>
-        </a>
+        </Link>
 
         <div className="relative z-10 max-w-xl py-14">
           <Badge className="mb-6 border border-white/20 bg-white/10 text-primary-foreground hover:bg-white/10">

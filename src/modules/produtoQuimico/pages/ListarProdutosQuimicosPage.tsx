@@ -1,9 +1,11 @@
+'use client';
+
 import { Feedback, LoadingState } from '@/shared/components/feedback/Feedback';
 import { mensagemErroProdutoQuimico } from '@/modules/produtoQuimico/services/produtoQuimico.errors';
 import { Title } from '@/shared/components/layout/Title';
 import { Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router';
+import Link from 'next/link';
 import { excluirProdutoQuimico } from '@/modules/produtoQuimico/use-cases/excluirProdutoQuimico';
 import { listarProdutosQuimicos } from '@/modules/produtoQuimico/use-cases/listarProdutosQuimicos';
 import type { ProdutoQuimico } from '@/modules/produtoQuimico/models/produtoQuimico';
@@ -11,24 +13,27 @@ import ProdutoQuimicoTable from '@/modules/produtoQuimico/components/ProdutoQuim
 import { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
 import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
 import { Button } from '@/shared/components/ui/button';
+import {
+  clearProductMessage,
+  readProductMessage,
+} from '@/shared/navigation/navigationFlash.storage';
 
 function ListarProdutosQuimicosPage() {
-  const location = useLocation();
   const { role } = useCurrentUser();
   const canManage =
     role === UserRole.ADMINISTRADOR || role === UserRole.OPERADOR;
-  const [success, setSuccess] = useState(() => {
-    const state = location.state as { productMessage?: unknown } | null;
-    return typeof state?.productMessage === 'string'
-      ? state.productMessage
-      : '';
-  });
+  const [success, setSuccess] = useState(() => readProductMessage());
   const [statusFilter, setStatusFilter] = useState('all');
   const [loadError, setLoadError] = useState('');
   const [search, setSearch] = useState('');
   const [products, setProducts] = useState<ProdutoQuimico[]>([]);
   const [loading, setLoading] = useState(true);
   const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    clearProductMessage();
+  }, []);
+
   useEffect(() => {
     let isEffectActive = true;
     listarProdutosQuimicos()
@@ -88,7 +93,7 @@ function ListarProdutosQuimicosPage() {
         actions={
           canManage && (
             <Button asChild>
-              <Link to="/produtos/novo">
+              <Link href="/produtos/novo">
                 <Plus aria-hidden="true" />
                 Novo produto
               </Link>

@@ -1,7 +1,9 @@
+'use client';
+
 import { Feedback } from '@/shared/components/feedback/Feedback';
 import { mensagemErroProdutoQuimico } from '@/modules/produtoQuimico/services/produtoQuimico.errors';
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import type { ProdutoQuimicoInput } from '@/modules/produtoQuimico/models/produtoQuimico';
 import { Button } from '@/shared/components/ui/button';
 import {
@@ -133,7 +135,7 @@ function ProdutoQuimicoForm({
             {error && <Feedback>{error}</Feedback>}
             <div className="flex justify-end gap-2 border-t border-border pt-5">
               <Button asChild variant="outline">
-                <Link to="/produtos">Cancelar</Link>
+                <Link href="/produtos">Cancelar</Link>
               </Button>
               <Button type="submit" pending={saving}>
                 {saving ? 'Salvando...' : 'Salvar produto'}

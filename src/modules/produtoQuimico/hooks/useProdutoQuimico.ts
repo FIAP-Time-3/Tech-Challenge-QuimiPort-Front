@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { buscarProdutoQuimico } from '@/modules/produtoQuimico/use-cases/buscarProdutoQuimico';
 import { mensagemErroProdutoQuimico } from '@/modules/produtoQuimico/services/produtoQuimico.errors';

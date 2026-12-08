@@ -1,7 +1,9 @@
+'use client';
+
 import { Feedback } from '@/shared/components/feedback/Feedback';
 import { ArrowLeft, Pencil, PowerOff } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import Link from 'next/link';
 import { Title } from '@/shared/components/layout/Title';
 import { Button } from '@/shared/components/ui/button';
 import { Badge } from '@/shared/components/ui/badge';
@@ -17,8 +19,7 @@ import { useProdutoQuimico } from '@/modules/produtoQuimico/hooks/useProdutoQuim
 import { inativarProdutoQuimico } from '@/modules/produtoQuimico/use-cases/inativarProdutoQuimico';
 import { mensagemErroProdutoQuimico } from '@/modules/produtoQuimico/services/produtoQuimico.errors';
 
-export default function DetalhesProdutoQuimicoPage() {
-  const { id } = useParams();
+export default function DetalhesProdutoQuimicoPage({ id }: { id: string }) {
   return <DetalhesProdutoQuimico key={id} id={Number(id)} />;
 }
 
@@ -57,14 +58,14 @@ function DetalhesProdutoQuimico({ id }: { id: number }) {
         actions={
           <>
             <Button asChild variant="outline">
-              <Link to="/produtos">
+              <Link href="/produtos">
                 <ArrowLeft aria-hidden="true" />
                 Voltar
               </Link>
             </Button>
             {state.kind === 'loaded' && (
               <Button asChild>
-                <Link to={`/produtos/${id}/editar`}>
+                <Link href={`/produtos/${id}/editar`}>
                   <Pencil aria-hidden="true" />
                   Editar produto
                 </Link>

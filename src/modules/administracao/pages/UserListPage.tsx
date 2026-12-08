@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import ConfirmButton from '@/shared/components/feedback/ConfirmButton';
@@ -11,7 +13,7 @@ import DataTable, {
 } from '@/shared/components/data-display/DataTable';
 import { Feedback, LoadingState } from '@/shared/components/feedback/Feedback';
 import { Button } from '@/shared/components/ui/button';
-import type { administrationSections } from '../sections';
+import type { AdministrationSection } from '../sections';
 
 const columns: DataTableColumn<UserResponseDto>[] = [
   { key: 'name', header: 'Nome', render: (user) => user.name },
@@ -23,9 +25,11 @@ const columns: DataTableColumn<UserResponseDto>[] = [
   },
 ];
 
-type Section = (typeof administrationSections)[number];
-
-export default function UserListPage({ section }: { section: Section }) {
+export default function UserListPage({
+  section,
+}: {
+  section: AdministrationSection;
+}) {
   const [page, setPage] = useState(1);
   const [result, setResult] = useState<ListUserResponseDto | null>(null);
   const [failed, setFailed] = useState(false);

@@ -1,5 +1,7 @@
-import { useState, type SyntheticEvent } from 'react';
-import { useNavigate } from 'react-router';
+'use client';
+
+import { useEffect, useState, type SyntheticEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { Feedback } from '@/shared/components/feedback/Feedback';
 import { Button } from '@/shared/components/ui/button';
@@ -7,19 +9,22 @@ import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
 import AuthLayout from '../components/AuthLayout';
 import PasswordField from '../components/PasswordField';
-import { useEffect } from 'react';
-import { useLocation } from 'react-router';
 import { login } from '@/modules/auth/use-cases/login';
+import {
+  clearExplicitLogout,
+  clearLoginFlash,
+  readLoginFlash,
+} from '@/shared/navigation/navigationFlash.storage';
 
 export default function LoginPage() {
-  const navigate = useNavigate();
-  const { pathname, search, hash, state } = useLocation();
-  const [accessDenied] = useState(() => state?.accessDenied === true);
+  const router = useRouter();
+  const [initialFlash] = useState(() => readLoginFlash());
+  const [accessDenied] = useState(() => initialFlash?.accessDenied === true);
   const [setupResult] = useState<'created' | 'alreadyConfigured' | undefined>(
-    () => state?.setupResult,
+    () => initialFlash?.setupResult,
   );
   const [email, setEmail] = useState<string>(() =>
-    typeof state?.email === 'string' ? state.email : '',
+    typeof initialFlash?.email === 'string' ? initialFlash.email : '',
   );
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -27,10 +32,11 @@ export default function LoginPage() {
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
-    if (state?.accessDenied === true || state?.setupResult) {
-      void navigate({ pathname, search, hash }, { replace: true, state: null });
+    clearExplicitLogout();
+    if (initialFlash?.accessDenied === true || initialFlash?.setupResult) {
+      clearLoginFlash();
     }
-  }, [hash, navigate, pathname, search, state]);
+  }, [initialFlash]);
 
   async function handleSubmit(
     event: SyntheticEvent<HTMLFormElement, SubmitEvent>,
@@ -52,7 +58,8 @@ export default function LoginPage() {
         );
         return;
       }
-      void navigate('/', { replace: true });
+      clearExplicitLogout();
+      router.replace('/');
     } catch {
       setErrorMessage(
         'Não foi possível acessar o sistema. Tente novamente em instantes.',

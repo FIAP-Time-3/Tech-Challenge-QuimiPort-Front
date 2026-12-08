@@ -1,5 +1,7 @@
+'use client';
+
 import { statusStyles } from '@/shared/components/feedback/statusStyles';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import { Eye, Pencil, Search, Trash2 } from 'lucide-react';
 import type { ProdutoQuimico } from '@/modules/produtoQuimico/models/produtoQuimico';
 import DataTable, {
@@ -39,7 +41,7 @@ function ProdutoQuimicoTable({
       render: (product) => (
         <div>
           <Link
-            to={`/produtos/${product.id}`}
+            href={`/produtos/${product.id}`}
             className="block font-medium text-primary hover:underline"
           >
             {product.nome}
@@ -87,7 +89,7 @@ function ProdutoQuimicoTable({
             size="icon-sm"
             aria-label={`Visualizar ${product.nome}`}
           >
-            <Link to={`/produtos/${product.id}`}>
+            <Link href={`/produtos/${product.id}`}>
               <Eye aria-hidden="true" />
             </Link>
           </Button>
@@ -99,7 +101,7 @@ function ProdutoQuimicoTable({
                 size="icon-sm"
                 aria-label={`Editar ${product.nome}`}
               >
-                <Link to={`/produtos/${product.id}/editar`}>
+                <Link href={`/produtos/${product.id}/editar`}>
                   <Pencil aria-hidden="true" />
                 </Link>
               </Button>

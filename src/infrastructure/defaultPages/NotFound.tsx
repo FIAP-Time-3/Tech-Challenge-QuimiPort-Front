@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import Link from 'next/link';
 import { Button } from '@/shared/components/ui/button';
 import {
   Card,
@@ -18,7 +18,7 @@ export default function NotFound() {
         </CardHeader>
         <CardContent>
           <Button asChild>
-            <Link to="/">Voltar ao início</Link>
+            <Link href="/">Voltar ao início</Link>
           </Button>
         </CardContent>
       </Card>

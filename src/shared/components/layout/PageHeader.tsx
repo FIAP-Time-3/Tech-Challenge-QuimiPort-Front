@@ -1,3 +1,5 @@
+'use client';
+
 import { Menu, LogOut } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 

@@ -54,10 +54,11 @@ jobs:
       - name: Build and start service
         run: docker compose up -d --build --wait --wait-timeout 180
 
-      - name: Check frontend and SPA routes
+      - name: Check frontend routes
         run: |
           curl --fail http://localhost:8080/
           curl --fail http://localhost:8080/login
+          curl --fail http://localhost:8080/health
 
       - name: Show logs on failure
         if: failure()

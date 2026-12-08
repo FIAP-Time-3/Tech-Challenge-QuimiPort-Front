@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import Link from 'next/link';
 import { Button } from '@/shared/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/shared/components/ui/card';
 
@@ -13,7 +13,7 @@ export default function AccessDeniedPage() {
       </CardHeader>
       <CardContent>
         <Button asChild>
-          <Link to="/">Voltar à Visão Geral</Link>
+          <Link href="/">Voltar à Visão Geral</Link>
         </Button>
       </CardContent>
     </Card>

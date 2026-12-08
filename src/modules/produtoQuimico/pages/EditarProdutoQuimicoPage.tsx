@@ -1,5 +1,8 @@
+'use client';
+
 import { ArrowLeft } from 'lucide-react';
-import { Link, useNavigate, useParams } from 'react-router';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Title } from '@/shared/components/layout/Title';
 import { Button } from '@/shared/components/ui/button';
 import ProdutoQuimicoForm from '@/modules/produtoQuimico/components/ProdutoQuimicoForm';
@@ -7,20 +10,19 @@ import { ProdutoQuimicoLoadState } from '@/modules/produtoQuimico/components/Pro
 import { useProdutoQuimico } from '@/modules/produtoQuimico/hooks/useProdutoQuimico';
 import { atualizarProdutoQuimico } from '@/modules/produtoQuimico/use-cases/atualizarProdutoQuimico';
 import type { ProdutoQuimicoInput } from '@/modules/produtoQuimico/models/produtoQuimico';
+import { setProductMessage } from '@/shared/navigation/navigationFlash.storage';
 
-function EditarProdutoQuimicoPage() {
-  const { id } = useParams();
+function EditarProdutoQuimicoPage({ id }: { id: string }) {
   return <EditarProdutoQuimico key={id} productId={Number(id)} />;
 }
 
 function EditarProdutoQuimico({ productId }: { productId: number }) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { state, retry } = useProdutoQuimico(productId);
   async function handleSubmit(input: ProdutoQuimicoInput) {
     await atualizarProdutoQuimico(productId, input);
-    navigate('/produtos', {
-      state: { productMessage: 'Produto atualizado com sucesso.' },
-    });
+    setProductMessage('Produto atualizado com sucesso.');
+    router.push('/produtos');
   }
   return (
     <>
@@ -33,7 +35,7 @@ function EditarProdutoQuimico({ productId }: { productId: number }) {
         }
         actions={
           <Button asChild variant="outline">
-            <Link to="/produtos">
+            <Link href="/produtos">
               <ArrowLeft aria-hidden="true" />
               Voltar
             </Link>

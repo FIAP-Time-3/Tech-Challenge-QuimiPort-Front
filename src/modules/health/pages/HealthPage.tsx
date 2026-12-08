@@ -1,7 +1,9 @@
+'use client';
+
 import { Feedback, LoadingState } from '@/shared/components/feedback/Feedback';
 import { Activity, FlaskConical, RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import type { Health } from '@/modules/health/models/health';
 import { HealthStatus } from '@/modules/health/components/HealthStatus';
 import { getHealth } from '@/modules/health/use-cases/getHealth';
@@ -46,7 +48,7 @@ function HealthPage() {
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
           <Link
-            to="/login"
+            href="/login"
             className="flex items-center gap-3 font-semibold tracking-tight"
           >
             <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
@@ -55,7 +57,7 @@ function HealthPage() {
             QuimiPort
           </Link>
           <Button asChild variant="outline">
-            <Link to="/login">Acessar plataforma</Link>
+            <Link href="/login">Acessar plataforma</Link>
           </Button>
         </div>
       </header>

@@ -1,3 +1,5 @@
+'use client';
+
 import { statusStyles } from '@/shared/components/feedback/statusStyles';
 import { ArrowRight, Search } from 'lucide-react';
 import { Badge } from '@/shared/components/ui/badge';

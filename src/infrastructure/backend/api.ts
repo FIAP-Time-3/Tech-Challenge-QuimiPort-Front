@@ -10,7 +10,7 @@ import { isUserResponse, type UserResponseDto } from './dtos/user.dtos';
 import type { LoginResponseDto } from './dtos/login.dtos';
 
 const options = {
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || '/api',
   timeout: 10_000,
   headers: { 'Content-Type': 'application/json' },
 };

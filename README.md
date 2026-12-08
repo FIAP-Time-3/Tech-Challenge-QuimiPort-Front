@@ -1,6 +1,6 @@
 # QuimiPort Frontend
 
-Aplicação web do QuimiPort, criada com React, Vite e TypeScript.
+Aplicação web do QuimiPort, criada com Next.js (App Router), React e TypeScript.
 
 ## Requisitos
 
@@ -21,14 +21,15 @@ npm run dev
 As telas usam a API por meio das rotas e dos DTOs em
 `src/infrastructure/backend`. O login carrega o usuário em `/me`; o refresh
 renova os tokens e atualiza esse perfil. Sem administrador ativo, `/login`
-apresenta o formulário de configuração inicial. A página `/health` é pública.
+redireciona para `/first-access`, que apresenta o formulário de configuração
+inicial. A página `/health` é pública.
 
 O arquivo `.env` configura a API local em `http://localhost:3010/api` (porta
 padrão do backend rodando via `npm run start:dev`). Se o backend estiver
-rodando via Docker Compose na porta `3000`, altere `VITE_API_URL` para
-`http://localhost:3000/api` e reinicie o servidor do Vite.
+rodando via Docker Compose na porta `3000`, altere `NEXT_PUBLIC_API_URL` para
+`http://localhost:3000/api` e reinicie o servidor do Next.js.
 
-O Vite informa no terminal o endereço local da aplicação.
+Por padrão, o Next.js disponibiliza a aplicação em http://localhost:3000.
 
 ## Execução com Docker
 
@@ -46,10 +47,10 @@ endereço do upstream ao subir o container:
 API_UPSTREAM=http://host.docker.internal:3010 docker compose up -d --build
 ```
 
-O frontend fica em http://localhost:8080. O Nginx serve a aplicação, permite
-acessar diretamente as rotas do React e encaminha `/api/` para a API definida
-em `API_UPSTREAM`. Na imagem Docker, `VITE_API_URL` é definida como `/api`
-durante o build.
+O frontend fica em http://localhost:8080. O servidor standalone do Next.js serve
+as rotas do App Router e encaminha `/api/` (via `src/app/api/[...path]/route.ts`)
+para a API definida em `API_UPSTREAM`. Na imagem Docker, `NEXT_PUBLIC_API_URL` é
+definida como `/api` durante o build.
 
 ## Verificações locais e CI
 
@@ -62,11 +63,16 @@ npm run format:check
 
 ## Interface
 
-React Router está configurado em modo SPA/declarativo. Tailwind CSS v4 e shadcn/ui estão inicializados com o preset Nova e primitives Radix. Para adicionar um componente shadcn futuramente, execute `npx shadcn add <componente>` na raiz do repositório.
+O roteamento utiliza o Next.js App Router em `src/app/`. Tailwind CSS v4 e
+shadcn/ui estão inicializados com o preset Nova e primitives Radix. Para
+adicionar um componente shadcn futuramente, execute `npx shadcn add <componente>`
+na raiz do repositório.
 
 ## Convenções do código
 
 - Componentes e páginas: `PascalCase.tsx`, como `ProdutoQuimicoForm.tsx`.
+- Arquivos especiais do App Router em `src/app/`: convenção do Next.js
+  (`layout.tsx`, `page.tsx`, `not-found.tsx`, `route.ts`).
 - Hooks: `useNome.ts`, na pasta `hooks`, como `useCurrentUser.ts`.
 - Serviços: `camelCase.service.ts`; armazenamento: `camelCase.storage.ts`.
 - Rotas da API: `camelCase.routes.ts`; contratos: `camelCase.dtos.ts`.
@@ -78,12 +84,12 @@ React Router está configurado em modo SPA/declarativo. Tailwind CSS v4 e shadcn
 - Os imports devem respeitar exatamente as letras maiúsculas e minúsculas
   do arquivo. As quebras de linha seguem o `.gitattributes` da raiz.
 
-As rotas autenticadas ficam sob `ProtectedRoute` e `AppLayout` em `App.tsx`.
-O layout fornece sidebar, header, rodapé e `MainContent`. Cada página usa
-`Title` para o título, descrição e ações, sem duplicar a estrutura do layout.
-Os estados de carregamento, erro e lista vazia devem ser apresentados
-separadamente; navegue após uma alteração somente quando a API confirmar
-seu sucesso.
+As rotas autenticadas ficam sob o grupo `src/app/(protected)/layout.tsx`, que
+aplica `ProtectedRoute` e `AppLayout`. O layout fornece sidebar, header, rodapé
+e `MainContent`. Cada página usa `Title` para o título, descrição e ações, sem
+duplicar a estrutura do layout. Os estados de carregamento, erro e lista vazia
+devem ser apresentados separadamente; navegue após uma alteração somente quando
+a API confirmar seu sucesso.
 
 Ao gerar componentes de UI, ajuste os nomes dos arquivos e imports ao padrão
 `PascalCase` adotado no projeto.

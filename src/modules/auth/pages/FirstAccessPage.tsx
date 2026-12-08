@@ -1,5 +1,7 @@
+'use client';
+
 import { useState, type SyntheticEvent } from 'react';
-import { useNavigate } from 'react-router';
+import { useRouter } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { Feedback } from '@/shared/components/feedback/Feedback';
 import { Button } from '@/shared/components/ui/button';
@@ -9,9 +11,10 @@ import AuthLayout from '../components/AuthLayout';
 import PasswordField from '../components/PasswordField';
 import axios from 'axios';
 import { userApiRoutes } from '@/infrastructure/backend/routes/user.routes';
+import { setLoginFlash } from '@/shared/navigation/navigationFlash.storage';
 
 export default function FirstAccessPage() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [confirmation, setConfirmation] = useState('');
@@ -42,19 +45,15 @@ export default function FirstAccessPage() {
         email: email.trim(),
         password,
       });
-      void navigate('/login', {
-        replace: true,
-        state: { setupResult: 'created', email: email.trim() },
-      });
+      setLoginFlash({ setupResult: 'created', email: email.trim() });
+      router.replace('/login');
     } catch (error) {
       const status = axios.isAxiosError(error)
         ? error.response?.status
         : undefined;
       if (status === 403) {
-        void navigate('/login', {
-          replace: true,
-          state: { setupResult: 'alreadyConfigured' },
-        });
+        setLoginFlash({ setupResult: 'alreadyConfigured' });
+        router.replace('/login');
       } else if (status === 409) {
         setErrorMessage('Esse e-mail já está em uso. Informe outro e-mail.');
       } else if (status === 400) {

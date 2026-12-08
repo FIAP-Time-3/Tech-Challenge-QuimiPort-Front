@@ -1,10 +1,15 @@
+'use client';
+
 import { useSyncExternalStore } from 'react';
+import type { UserResponseDto } from '@/infrastructure/backend/dtos/user.dtos';
 import {
   getStoredUser,
   getStoredUserJson,
+  parseStoredUserJson,
 } from '@/modules/auth/services/token.storage';
 
 function subscribe(onChange: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
   window.addEventListener('storage', onChange);
   window.addEventListener('quimiport.session-changed', onChange);
   return () => {
@@ -13,8 +18,11 @@ function subscribe(onChange: () => void): () => void {
   };
 }
 
-export function getCurrentUser() {
-  const user = getStoredUser();
+function getServerSnapshot(): string | null {
+  return null;
+}
+
+function formatCurrentUser(user: UserResponseDto | null) {
   if (!user) return { name: 'Usuário', role: null, initials: 'U' };
   const name = user.name || user.email;
   const words = name.trim().split(/\s+/u);
@@ -26,7 +34,15 @@ export function getCurrentUser() {
   return { name, role: user.role, initials };
 }
 
+export function getCurrentUser() {
+  return formatCurrentUser(getStoredUser());
+}
+
 export function useCurrentUser() {
-  useSyncExternalStore(subscribe, getStoredUserJson);
-  return getCurrentUser();
+  const storedJson = useSyncExternalStore(
+    subscribe,
+    getStoredUserJson,
+    getServerSnapshot,
+  );
+  return formatCurrentUser(parseStoredUserJson(storedJson));
 }

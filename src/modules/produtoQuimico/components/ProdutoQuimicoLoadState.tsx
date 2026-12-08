@@ -1,5 +1,7 @@
+'use client';
+
 import { Feedback, LoadingState } from '@/shared/components/feedback/Feedback';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import { Button } from '@/shared/components/ui/button';
 import { Card, CardContent } from '@/shared/components/ui/card';
 
@@ -31,7 +33,7 @@ export function ProdutoQuimicoLoadState({
         )}
         {kind === 'not-found' && (
           <Button asChild variant="outline">
-            <Link to="/produtos">Voltar para produtos</Link>
+            <Link href="/produtos">Voltar para produtos</Link>
           </Button>
         )}
       </CardContent>

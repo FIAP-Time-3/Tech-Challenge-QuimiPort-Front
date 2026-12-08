@@ -1,7 +1,7 @@
 # Comando para executar o frontend com Docker:
 # docker compose up -d --build
 #
-# Por padrão, o Nginx encaminha /api/ para http://host.docker.internal:3000
+# Por padrão, o servidor Next.js encaminha /api/ para http://host.docker.internal:3000
 # (backend em execução via Docker Compose na porta 3000).
 # Se o backend estiver rodando localmente em Node (porta 3010), use:
 # API_UPSTREAM=http://host.docker.internal:3010 docker compose up -d --build
@@ -12,7 +12,7 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - '8080:80'
+      - '8080:3000'
     environment:
       - API_UPSTREAM=${API_UPSTREAM:-http://host.docker.internal:3000}
     extra_hosts:
@@ -20,7 +20,14 @@ services:
     restart: unless-stopped
     healthcheck:
       test:
-        ['CMD', 'wget', '--quiet', '--tries=1', '--spider', 'http://127.0.0.1/']
+        [
+          'CMD',
+          'wget',
+          '--quiet',
+          '--tries=1',
+          '--spider',
+          'http://127.0.0.1:3000/',
+        ]
       interval: 10s
       timeout: 5s
       retries: 5

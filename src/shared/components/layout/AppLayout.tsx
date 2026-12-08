@@ -1,20 +1,24 @@
+'use client';
+
 import { FlaskConical } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router';
+import { usePathname, useRouter } from 'next/navigation';
 import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
 import { logout } from '@/modules/auth/use-cases/logout';
 import SideNavigation from './SideNavigation';
 import PageHeader from './PageHeader';
 import { MainContent } from './MainContent';
 import { getMenuItems } from '@/shared/navigation/menuItems';
+import { syncHashFromHref, useUrlHash } from '@/shared/navigation/useUrlHash';
 
 export function AppLayout({ children }: { children?: ReactNode }) {
-  const location = useLocation();
-  const navigate = useNavigate();
+  const pathname = usePathname();
+  const hash = useUrlHash();
+  const router = useRouter();
   const user = useCurrentUser();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const items = getMenuItems(location, user.role);
+  const items = getMenuItems({ pathname, hash }, user.role);
   const current =
     items
       .flatMap((item) => ('children' in item ? item.children : [item]))
@@ -22,7 +26,7 @@ export function AppLayout({ children }: { children?: ReactNode }) {
 
   function handleLogout() {
     logout();
-    navigate('/login', { replace: true });
+    router.replace('/login');
   }
 
   return (
@@ -40,6 +44,7 @@ export function AppLayout({ children }: { children?: ReactNode }) {
         items={items}
         mobileOpen={menuOpen}
         onMobileClose={() => setMenuOpen(false)}
+        onNavigate={syncHashFromHref}
       />
       <div className="flex min-h-svh min-w-0 flex-col lg:pl-64">
         <PageHeader
@@ -50,7 +55,7 @@ export function AppLayout({ children }: { children?: ReactNode }) {
           onMenuOpen={() => setMenuOpen(true)}
           menuOpen={menuOpen}
         />
-        <MainContent>{children ?? <Outlet />}</MainContent>
+        <MainContent>{children}</MainContent>
         <footer className="mx-auto w-full max-w-[1440px] px-4 pb-5 text-xs text-muted-foreground sm:px-8">
           QuimiPort · Gestão segura de operações químicas
         </footer>
