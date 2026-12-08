@@ -5,3 +5,4 @@
 *.jsx text eol=crlf
 *.json text eol=crlf
 *.sh text eol=crlf
+.husky/* text eol=lf

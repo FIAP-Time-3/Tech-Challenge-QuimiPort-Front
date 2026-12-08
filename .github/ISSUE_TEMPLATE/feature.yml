@@ -1,0 +1,35 @@
+name: Nova Feature
+description: Propor ou detalhar uma nova funcionalidade do QuimiPort Front-end
+title: '[Feature] '
+labels: ['feature']
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto e objetivo
+      description: Descreva o objetivo e qual requisito do Tech Challenge / módulo esta tarefa atende.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      description: Liste os itens verificáveis para considerar a issue concluída.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Módulos / Arquivos esperados
+      description: Indique as pastas ou rotas impactadas para evitar conflitos com outras features em paralelo.
+    validations:
+      required: false
+  - type: input
+    id: dependencies
+    attributes:
+      label: Dependências
+      placeholder: 'Ex.: Nenhuma (pode iniciar em paralelo) ou Depende da #1'
+    validations:
+      required: false

@@ -1,0 +1,40 @@
+name: Relato de Bug
+description: Reportar um erro ou comportamento inesperado na aplicação
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do problema
+      description: Explique claramente o que está acontecendo.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Perfil afetado
+      options:
+        - Todos
+        - Administrador
+        - Operador
+        - Despachante
+        - Não autenticado
+    validations:
+      required: true
