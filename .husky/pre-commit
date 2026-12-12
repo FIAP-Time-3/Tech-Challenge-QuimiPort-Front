@@ -27,25 +27,11 @@ const prettierFiles = files.filter((f) =>
 );
 const eslintFiles = files.filter((f) => /\.(ts|tsx|js|jsx|mjs)$/i.test(f));
 
-if (prettierFiles.length > 0) {
-  try {
-    execFileSync(
-      process.execPath,
-      ['./node_modules/prettier/bin/prettier.cjs', '--check', ...prettierFiles],
-      { stdio: 'inherit' },
-    );
-  } catch {
-    console.error('\n[ERRO] Arquivos fora do padrao de formatacao encontrados.');
-    console.error('Execute \"npm run format\" antes de commitar.\n');
-    process.exit(1);
-  }
-}
-
 if (eslintFiles.length > 0) {
   try {
     execFileSync(
       process.execPath,
-      ['./node_modules/eslint/bin/eslint.js', ...eslintFiles],
+      ['./node_modules/eslint/bin/eslint.js', '--fix', ...eslintFiles],
       { stdio: 'inherit' },
     );
   } catch {
@@ -53,5 +39,23 @@ if (eslintFiles.length > 0) {
     console.error('Corrija os apontamentos antes de commitar.\n');
     process.exit(1);
   }
+}
+
+if (prettierFiles.length > 0) {
+  try {
+    execFileSync(
+      process.execPath,
+      ['./node_modules/prettier/bin/prettier.cjs', '--write', ...prettierFiles],
+      { stdio: 'inherit' },
+    );
+  } catch {
+    console.error('\n[ERRO] Falha ao formatar os arquivos staged com Prettier.\n');
+    process.exit(1);
+  }
+}
+
+const filesToReStage = Array.from(new Set([...eslintFiles, ...prettierFiles]));
+if (filesToReStage.length > 0) {
+  execFileSync('git', ['add', '--', ...filesToReStage], { stdio: 'inherit' });
 }
 "
