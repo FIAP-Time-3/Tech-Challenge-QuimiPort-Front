@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { type AxiosHeaderValue } from 'axios';
 import { listAllPages } from '@/infrastructure/backend/listAllPages';
 import { cargaQuimicaApiRoutes } from '@/infrastructure/backend/routes/cargaQuimica.routes';
 import type {
@@ -217,15 +217,22 @@ export async function adicionarDocumentoCarga(
   return data;
 }
 
+function lerHeaderTexto(
+  value: AxiosHeaderValue | undefined,
+): string | undefined {
+  return typeof value === 'string' ? value : undefined;
+}
+
 export async function baixarDocumentoCarga(
   id: number,
   docId: number,
 ): Promise<DocumentoDownload> {
   const response = await cargaQuimicaApiRoutes.obterArquivoDocumento(id, docId);
-  const contentDisposition = response.headers['content-disposition'] as
-    string | undefined;
+  const contentDisposition = lerHeaderTexto(
+    response.headers['content-disposition'],
+  );
   const contentType =
-    (response.headers['content-type'] as string | undefined) ||
+    lerHeaderTexto(response.headers['content-type']) ||
     response.data.type ||
     'application/octet-stream';
 
