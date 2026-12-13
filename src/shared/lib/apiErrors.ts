@@ -10,7 +10,7 @@ export interface NestErrorResponse {
 }
 
 export type FieldErrors<TField extends string = string> = Partial<
-  Record<TField, string | string[]>
+  Record<TField, string>
 >;
 
 export type ApiErrorKind =
@@ -31,7 +31,7 @@ export interface NormalizedApiError<TField extends string = string> {
   status?: number;
   code?: string;
   kind: ApiErrorKind;
-  fieldErrors?: FieldErrors<TField>;
+  fieldErrors: FieldErrors<TField>;
   isRetryable: boolean;
   isNetworkError: boolean;
   isConflict: boolean;
@@ -85,13 +85,13 @@ const GENERIC_API_MESSAGES = new Set([
 ]);
 
 const DEFAULT_FIELD_ALIASES: Readonly<Record<string, string>> = {
-  'numero onu': 'numeroOnu',
+  'numero onu': 'numeroONU',
   'classe de risco': 'classeRisco',
   'e-mail': 'email',
   email: 'email',
   'senha atual': 'currentPassword',
   'nova senha': 'newPassword',
-  'confirmacao de senha': 'newPassowrdConfirm',
+  'confirmacao de senha': 'newPasswordConfirm',
   'unidade de medida': 'unidadeMedida',
   'responsavel tecnico': 'responsavelTecnicoId',
   'produto quimico': 'produtoQuimicoId',
