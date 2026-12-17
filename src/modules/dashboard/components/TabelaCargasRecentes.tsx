@@ -1,6 +1,6 @@
 'use client';
 
-import { statusStyles } from '@/shared/components/feedback/statusStyles';
+import { estilosStatusCarga } from '@/modules/cargaQuimica/services/cargaQuimica.service';
 import { ArrowRight, Search } from 'lucide-react';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
@@ -8,7 +8,7 @@ import DataTable, {
   type DataTableColumn,
 } from '@/shared/components/data-display/DataTable';
 import { Input } from '@/shared/components/ui/input';
-import type { CargaQuimicaResumo } from '@/modules/dashboard/models/cargaQuimica';
+import type { CargaQuimicaResumo } from '@/modules/cargaQuimica/models/cargaQuimica';
 
 import CargaActionButton, { type CargaAction } from './CargaActionButton';
 
@@ -24,15 +24,12 @@ interface TabelaCargasRecentesProps {
   onSearchChange: (value: string) => void;
 }
 
-const loadStatusStyles: Record<CargaQuimicaResumo['status'], string> = {
-  'Em movimentação': statusStyles.info,
-  'Em inspeção': statusStyles.warning,
-  Liberada: statusStyles.success,
-};
-
-function LoadStatus({ status }: { status: CargaQuimicaResumo['status'] }) {
+function LoadStatus({
+  statusCode,
+  status,
+}: Pick<CargaQuimicaResumo, 'statusCode' | 'status'>) {
   return (
-    <Badge variant="outline" className={loadStatusStyles[status]}>
+    <Badge variant="outline" className={estilosStatusCarga[statusCode]}>
       <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
       {status}
     </Badge>
@@ -80,7 +77,9 @@ function TabelaCargasRecentes({
     {
       key: 'status',
       header: 'Status',
-      render: (load) => <LoadStatus status={load.status} />,
+      render: (load) => (
+        <LoadStatus statusCode={load.statusCode} status={load.status} />
+      ),
     },
     {
       key: 'updated',

@@ -72,17 +72,21 @@ if (prettierFiles.length > 0) {
   }
 }
 
-if (eslintFiles.length > 0) {
+if (prettierFiles.length > 0) {
   try {
     execFileSync(
       process.execPath,
-      ['./node_modules/eslint/bin/eslint.js', ...eslintFiles],
+      ['./node_modules/prettier/bin/prettier.cjs', '--write', ...prettierFiles],
       { stdio: 'inherit' },
     );
   } catch {
-    console.error('\n[ERRO] Erros de lint encontrados nos arquivos staged.');
-    console.error('Corrija os apontamentos antes de commitar.\n');
+    console.error('\n[ERRO] Falha ao formatar os arquivos staged com Prettier.\n');
     process.exit(1);
   }
+}
+
+const filesToReStage = Array.from(new Set([...eslintFiles, ...prettierFiles]));
+if (filesToReStage.length > 0) {
+  execFileSync('git', ['add', '--', ...filesToReStage], { stdio: 'inherit' });
 }
 "

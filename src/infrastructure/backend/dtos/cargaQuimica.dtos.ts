@@ -41,6 +41,7 @@ export interface ProdutoResumoDto {
   nome: string;
   classeRisco: number;
   status: boolean;
+  numeroONU: string;
 }
 
 export interface DocumentoResponseDto {
