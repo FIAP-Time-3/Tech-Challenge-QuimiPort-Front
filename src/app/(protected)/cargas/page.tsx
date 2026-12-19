@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import FiltersShipment from '../../../shared/components/cargas/filtersShipment';
 import { listarCargasQuimicas } from '../../../modules/cargaQuimica/services/cargaQuimica.service';
 import { CargaQuimica } from '../../../modules/cargaQuimica/models/cargaQuimica';
+import Link from 'next/link';
 
 const CargasPage = () => {
   const [cargas, setCargas] = useState<CargaQuimica[]>([]);
@@ -33,9 +34,12 @@ const CargasPage = () => {
       {cargas.length > 0 ? (
         <ul>
           {cargas.map((carga) => (
-            <li key={carga.id}>
-              {carga.codigo} - {carga.produtoQuimico.nome} - {carga.statusCarga}
-            </li>
+            <Link href={`/cargas/${carga.id}`} key={carga.id} passHref>
+              <li>
+                {carga.codigo} - {carga.produtoQuimico.nome} -{' '}
+                {carga.statusCarga}
+              </li>
+            </Link>
           ))}
         </ul>
       ) : (
