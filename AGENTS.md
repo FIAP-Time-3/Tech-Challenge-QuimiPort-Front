@@ -15,3 +15,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Guia do frontend (QuimiPort)
+
+Antes de criar ou alterar páginas, componentes, hooks, services ou requisições à API, leia [docs/guia-frontend.md](docs/guia-frontend.md). Ele define:
+
+- onde cada arquivo fica (`src/app`, `src/modules/<modulo>`, `src/infrastructure/backend`, `src/shared`);
+- a sequência de camadas para uma requisição: DTO → routes → model → service → use-case → hook → tela;
+- como usar e criar componentes, e quando colocar um componente em `modules` ou em `shared`;
+- o padrão de formulários, estados de carregamento e erro, e o controle de acesso por perfil com `ProtectedRoute`.
+
+Siga os exemplos e as convenções de nomes desse guia, usando `@/` nos imports e o módulo `produtoQuimico` como referência. Não crie um cliente HTTP novo: use `api` de `src/infrastructure/backend/api.ts`.
