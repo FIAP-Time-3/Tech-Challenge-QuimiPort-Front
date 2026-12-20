@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { FlaskConical, LockKeyhole } from 'lucide-react';
+import { LockKeyhole } from 'lucide-react';
+import { BrandLogo } from '@/shared/components/layout/BrandLogo';
 import { Badge } from '@/shared/components/ui/badge';
 import {
   Card,
@@ -35,18 +36,12 @@ export default function AuthLayout({
           className="pointer-events-none absolute right-0 bottom-0 left-0 h-1/2 bg-gradient-to-t from-black/10 to-transparent"
         />
 
-        <Link href="/" className="relative z-10 flex w-fit items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20">
-            <FlaskConical className="size-5" aria-hidden="true" />
-          </span>
-          <span>
-            <span className="block text-lg font-semibold tracking-tight">
-              QuimiPort
-            </span>
-            <span className="block text-xs text-primary-foreground/70">
-              gestão portuária
-            </span>
-          </span>
+        <Link
+          href="/"
+          aria-label="QuimiPort - página inicial"
+          className="relative z-10 w-fit rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-white/20"
+        >
+          <BrandLogo variant="horizontal" className="w-56 dark:p-0" priority />
         </Link>
 
         <div className="relative z-10 max-w-xl py-14">
@@ -69,18 +64,8 @@ export default function AuthLayout({
       </section>
 
       <section className="flex min-h-svh flex-col items-center justify-center px-5 py-10 sm:px-8">
-        <div className="mb-8 flex w-full max-w-md items-center gap-3 lg:hidden">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <FlaskConical className="size-5" aria-hidden="true" />
-          </span>
-          <span>
-            <span className="block font-semibold tracking-tight">
-              QuimiPort
-            </span>
-            <span className="block text-xs text-muted-foreground">
-              gestão portuária
-            </span>
-          </span>
+        <div className="mb-8 flex w-full max-w-md justify-center lg:hidden">
+          <BrandLogo variant="horizontal" className="w-56" priority />
         </div>
 
         <Card className="w-full max-w-md gap-0 border-border/80 py-0 shadow-[0_24px_70px_-38px_oklch(0.35_0.06_165/0.28)]">

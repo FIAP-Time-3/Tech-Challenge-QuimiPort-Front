@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 import { Button } from '@/shared/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/shared/components/ui/sheet';
 
@@ -17,10 +18,7 @@ export type SideNavigationItem =
   | (NavigationLink & { icon: LucideIcon })
   | { label: string; icon: LucideIcon; children: NavigationLink[] };
 interface SideNavigationProps {
-  brand: string;
-  description?: string;
   brandHref?: string;
-  brandIcon: LucideIcon;
   items: SideNavigationItem[];
   mobileOpen?: boolean;
   onMobileClose?: () => void;
@@ -28,10 +26,7 @@ interface SideNavigationProps {
 }
 
 function SideNavigation({
-  brand,
-  description,
   brandHref = '/',
-  brandIcon: BrandIcon,
   items,
   mobileOpen = false,
   onMobileClose,
@@ -72,21 +67,10 @@ function SideNavigation({
           onNavigate?.(brandHref);
           onMobileClose?.();
         }}
-        className="flex h-[76px] shrink-0 items-center gap-3 border-b border-sidebar-border px-6"
+        aria-label="QuimiPort - página inicial"
+        className="flex h-[76px] shrink-0 items-center border-b border-sidebar-border px-6"
       >
-        <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-          <BrandIcon className="size-5" aria-hidden="true" />
-        </span>
-        <span>
-          <span className="block text-lg font-semibold tracking-tight">
-            {brand}
-          </span>
-          {description && (
-            <span className="block text-xs text-muted-foreground">
-              {description}
-            </span>
-          )}
-        </span>
+        <BrandLogo variant="horizontal" className="h-14" />
       </Link>
       <nav
         aria-label="Navegação principal"

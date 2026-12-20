@@ -68,6 +68,28 @@ shadcn/ui estão inicializados com o preset Nova e primitives Radix. Para
 adicionar um componente shadcn futuramente, execute `npx shadcn add <componente>`
 na raiz do repositório.
 
+### Identidade visual
+
+<p align="center">
+  <img src="public/logo-horizontal.png" alt="Logo QuimiPort - Gestão de cargas químicas" width="420" />
+</p>
+
+Os arquivos de marca ficam em `public/` (otimizados, com fundo transparente) e
+os originais em `docs/brand/`.
+
+| Arquivo                                                                    | Uso                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------- |
+| `public/logo-horizontal.png`                                               | Menu lateral, login e cabeçalhos                   |
+| `public/logo-vertical.png`                                                 | Cartões de compartilhamento (Open Graph / Twitter) |
+| `public/logo-isolado.png`                                                  | Ícone sem texto, para espaços pequenos             |
+| `public/favicon.png`, `src/app/favicon.ico`, `public/apple-touch-icon.png` | Ícone da aba e atalho no celular                   |
+
+Use o componente `BrandLogo`
+(`src/shared/components/layout/BrandLogo.tsx`) para exibir a logo na interface.
+Os metadados (título, ícones e Open Graph) ficam em `src/app/layout.tsx`. Para
+que o link compartilhado traga a imagem com endereço absoluto, defina
+`NEXT_PUBLIC_SITE_URL` (opcional; o padrão é `http://localhost:3000`).
+
 ## Convenções do código
 
 - Componentes e páginas: `PascalCase.tsx`, como `ProdutoQuimicoForm.tsx`.

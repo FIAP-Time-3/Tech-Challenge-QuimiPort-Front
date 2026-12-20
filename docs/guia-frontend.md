@@ -463,6 +463,7 @@ Falta só a `TerminalTable`, que criamos na próxima seção.
 | Preciso de...                            | Use                                      | Onde fica em `src/shared/components` |
 | ---------------------------------------- | ---------------------------------------- | ------------------------------------ |
 | Título da página, com botões             | `Title`                                  | `layout/Title`                       |
+| Logo do QuimiPort                        | `BrandLogo`                              | `layout/BrandLogo`                   |
 | Botão                                    | `Button`                                 | `ui/button`                          |
 | Campos de formulário                     | `Input`, `Textarea`, `Checkbox`, `Label` | `ui/input`, `ui/textarea`, ...       |
 | Lista de opções                          | `NativeSelect`                           | `ui/native-select`                   |
@@ -477,6 +478,8 @@ Falta só a `TerminalTable`, que criamos na próxima seção.
 | Botão que pede confirmação               | `ConfirmButton`                          | `feedback/ConfirmButton`             |
 
 Para ver as opções de um componente, segure `Ctrl` e clique no nome dele no VS Code. O bloco `interface ...Props` lista tudo o que ele aceita.
+
+Para exibir a logo, use `<BrandLogo variant="horizontal" className="h-10" />` (`horizontal`, `vertical` ou `isolado`). Não referencie os arquivos de `public/` diretamente nem crie um `<img>` novo. Os originais em alta resolução ficam em `docs/brand/`.
 
 Alguns usos do `Button`:
 
