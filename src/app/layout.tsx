@@ -7,7 +7,8 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      'https://tech-challenge-quimi-port-front.vercel.app',
   ),
   title: {
     default: 'QuimiPort | Operações',
@@ -30,18 +31,18 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: '/logo-vertical.png',
-        width: 700,
-        height: 593,
+        url: '/og-quimiport.png',
+        width: 1200,
+        height: 630,
         alt: 'Logo QuimiPort - Gestão de cargas químicas',
       },
     ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'QuimiPort | Gestão de cargas químicas',
     description,
-    images: ['/logo-vertical.png'],
+    images: ['/og-quimiport.png'],
   },
 };
 

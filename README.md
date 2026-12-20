@@ -137,7 +137,10 @@ Use o componente `BrandLogo`
 (`src/shared/components/layout/BrandLogo.tsx`) para exibir a logo na interface.
 Os metadados (título, ícones e Open Graph) ficam em `src/app/layout.tsx`. Para
 que o link compartilhado traga a imagem com endereço absoluto, defina
-`NEXT_PUBLIC_SITE_URL` (opcional; o padrão é `http://localhost:3000`).
+`NEXT_PUBLIC_SITE_URL` (opcional; o padrão é
+`https://tech-challenge-quimi-port-front.vercel.app`). A imagem de
+pré-visualização para WhatsApp, Slack e redes sociais é `public/og-quimiport.png`
+(1200×630).
 
 ## Convenções do código
 
