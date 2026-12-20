@@ -1,6 +1,5 @@
 'use client';
 
-import { FlaskConical } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
@@ -38,9 +37,6 @@ export function AppLayout({ children }: { children?: ReactNode }) {
         Ir para o conteúdo
       </a>
       <SideNavigation
-        brand="QuimiPort"
-        description="gestão portuária"
-        brandIcon={FlaskConical}
         items={items}
         mobileOpen={menuOpen}
         onMobileClose={() => setMenuOpen(false)}
