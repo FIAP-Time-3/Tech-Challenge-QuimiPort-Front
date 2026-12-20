@@ -1,6 +1,55 @@
-# QuimiPort Frontend
+<div align="center">
 
-Aplicação web do QuimiPort, criada com Next.js (App Router), React e TypeScript.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo-vertical-claro.png" />
+  <img src="public/logo-vertical.png" alt="QuimiPort - Gestão de cargas químicas" width="340" />
+</picture>
+
+<br />
+
+**Front-end do QuimiPort: gerenciamento de cargas químicas em um contexto portuário, inspirado nas operações do Porto de Santos.**
+
+<p>
+  <img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Docker-pronto-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+</p>
+
+<p>
+  <a href="#instalação-e-execução">Começar</a> ·
+  <a href="#execução-com-docker">Docker</a> ·
+  <a href="docs/guia-frontend.md">Guia do frontend</a> ·
+  <a href="CONTRIBUTING.md">Contribuindo</a>
+</p>
+
+<sub>Tech Challenge · Fase 3 · PósTech Full Stack Development (FIAP) · Time 3</sub>
+
+</div>
+
+---
+
+## Sobre o projeto
+
+O QuimiPort ajuda a controlar cargas e produtos químicos com **rastreabilidade**, **controle de documentação obrigatória** e **classificação de risco** antes da liberação e da movimentação. Este repositório contém a interface web, que consome a API do backend (repositório `Tech-Challenge-QuimiPort`).
+
+| Perfil            | O que faz                                                                      |
+| ----------------- | ------------------------------------------------------------------------------ |
+| **Administrador** | Gerencia administradores, operadores e despachantes; cadastra e edita produtos |
+| **Operador**      | Gerencia despachantes; cadastra e edita produtos                               |
+| **Despachante**   | Consulta produtos e a visão geral, sem ações de alteração                      |
+
+**Principais recursos:** autenticação com token (JWT) e renovação automática, rotas protegidas por perfil, dashboard de indicadores, gestão de produtos químicos, configuração inicial do administrador (`/first-access`) e interface responsiva.
+
+## Conteúdo
+
+- [Requisitos](#requisitos)
+- [Instalação e execução](#instalação-e-execução)
+- [Execução com Docker](#execução-com-docker)
+- [Verificações locais e CI](#verificações-locais-e-ci)
+- [Interface](#interface)
+- [Convenções do código](#convenções-do-código)
 
 ## Requisitos
 
