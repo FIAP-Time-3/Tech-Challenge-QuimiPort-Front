@@ -4,11 +4,13 @@ import { cn } from '@/shared/lib/utils';
 const logos = {
   horizontal: {
     src: '/logo-horizontal.png',
+    srcClaro: '/logo-horizontal-claro.png',
     width: 900,
     height: 308,
   },
   vertical: {
     src: '/logo-vertical.png',
+    srcClaro: '/logo-vertical-claro.png',
     width: 700,
     height: 593,
   },
@@ -21,6 +23,8 @@ const logos = {
 
 interface BrandLogoProps {
   variant?: keyof typeof logos;
+  /** `claro` usa a versão com texto branco, para fundos escuros ou coloridos. */
+  tone?: 'padrao' | 'claro';
   className?: string;
   priority?: boolean;
 }
@@ -31,20 +35,23 @@ interface BrandLogoProps {
  */
 export function BrandLogo({
   variant = 'horizontal',
+  tone = 'padrao',
   className,
   priority = false,
 }: BrandLogoProps) {
   const logo = logos[variant];
+  const claro = tone === 'claro' && 'srcClaro' in logo;
 
   return (
     <Image
-      src={logo.src}
+      src={claro && 'srcClaro' in logo ? logo.srcClaro : logo.src}
       width={logo.width}
       height={logo.height}
       alt="QuimiPort - Gestão de cargas químicas"
       priority={priority}
       className={cn(
-        'h-auto w-auto object-contain dark:rounded-lg dark:bg-white dark:p-1',
+        'h-auto w-auto object-contain',
+        !claro && 'dark:rounded-lg dark:bg-white dark:p-1',
         className,
       )}
     />
