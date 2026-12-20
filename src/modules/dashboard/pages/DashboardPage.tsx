@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
 import type { CargaAction } from '@/modules/dashboard/components/CargaActionButton';
-import type { CargaQuimicaResumo } from '@/modules/dashboard/models/cargaQuimica';
+import type { CargaQuimicaResumo } from '@/modules/cargaQuimica/models/cargaQuimica';
 import { listAllPages } from '@/infrastructure/backend/listAllPages';
 import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
 import { cargaQuimicaApiRoutes } from '@/infrastructure/backend/routes/cargaQuimica.routes';
@@ -16,7 +16,7 @@ import type { CargaQuimicaResponseDto } from '@/infrastructure/backend/dtos/carg
 import {
   rotulosStatusCarga,
   paraCargaQuimicaResumo,
-} from '@/modules/dashboard/services/cargaQuimica.service';
+} from '@/modules/cargaQuimica/services/cargaQuimica.service';
 import ActivityChartCard from '@/shared/components/data-display/ActivityChartCard';
 import MetricGrid, {
   type MetricItem,
