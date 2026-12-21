@@ -134,7 +134,7 @@ function DashboardPage() {
       change: '',
       detail: 'Operações concluídas',
       icon: Boxes,
-      tone: 'bg-chart-3/20 text-amber-700',
+      tone: 'bg-chart-3/20 text-amber-700 dark:text-amber-400',
     },
     {
       label: 'Cargas bloqueadas',

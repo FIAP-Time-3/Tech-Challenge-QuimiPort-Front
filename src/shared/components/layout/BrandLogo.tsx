@@ -30,8 +30,9 @@ interface BrandLogoProps {
 }
 
 /**
- * Logo do QuimiPort. O arquivo tem fundo transparente e texto escuro, então no
- * tema escuro ele ganha uma base clara para continuar legível.
+ * Logo do QuimiPort. O arquivo padrão tem texto escuro; no tema escuro o
+ * componente troca sozinho para a versão clara (`srcClaro`). `tone="claro"`
+ * força a versão clara em qualquer tema, para fundos coloridos.
  */
 export function BrandLogo({
   variant = 'horizontal',
@@ -40,20 +41,46 @@ export function BrandLogo({
   priority = false,
 }: BrandLogoProps) {
   const logo = logos[variant];
-  const claro = tone === 'claro' && 'srcClaro' in logo;
+  const alt = 'QuimiPort - Gestão de cargas químicas';
+  const base = cn('h-auto w-auto object-contain', className);
 
-  return (
+  if (!('srcClaro' in logo)) {
+    return (
+      <Image
+        src={logo.src}
+        width={logo.width}
+        height={logo.height}
+        alt={alt}
+        priority={priority}
+        className={base}
+      />
+    );
+  }
+
+  const claro = (
     <Image
-      src={claro && 'srcClaro' in logo ? logo.srcClaro : logo.src}
+      src={logo.srcClaro}
       width={logo.width}
       height={logo.height}
-      alt="QuimiPort - Gestão de cargas químicas"
+      alt={alt}
       priority={priority}
-      className={cn(
-        'h-auto w-auto object-contain',
-        !claro && 'dark:rounded-lg dark:bg-white dark:p-1',
-        className,
-      )}
+      className={cn(base, tone === 'padrao' && 'hidden dark:block')}
     />
+  );
+
+  if (tone === 'claro') return claro;
+
+  return (
+    <>
+      <Image
+        src={logo.src}
+        width={logo.width}
+        height={logo.height}
+        alt={alt}
+        priority={priority}
+        className={cn(base, 'dark:hidden')}
+      />
+      {claro}
+    </>
   );
 }

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { LockKeyhole } from 'lucide-react';
 import { BrandLogo } from '@/shared/components/layout/BrandLogo';
+import ThemeToggle from '@/shared/components/layout/ThemeToggle';
 import { Badge } from '@/shared/components/ui/badge';
 import {
   Card,
@@ -59,7 +60,10 @@ export default function AuthLayout({
         </p>
       </section>
 
-      <section className="flex min-h-svh flex-col items-center justify-center px-5 py-10 sm:px-8">
+      <section className="relative flex min-h-svh flex-col items-center justify-center px-5 py-10 sm:px-8">
+        <div className="absolute top-4 right-4 sm:top-6 sm:right-8">
+          <ThemeToggle />
+        </div>
         <div className="mb-8 flex w-full max-w-md justify-center lg:hidden">
           <BrandLogo variant="horizontal" className="w-72" priority />
         </div>
