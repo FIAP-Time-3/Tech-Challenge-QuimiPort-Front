@@ -1,6 +1,7 @@
 'use client';
 
 import { Menu, LogOut } from 'lucide-react';
+import ThemeToggle from '@/shared/components/layout/ThemeToggle';
 import { Button } from '@/shared/components/ui/button';
 
 interface PageHeaderProps {
@@ -45,7 +46,8 @@ function PageHeader({
           </p>
         </div>
       </div>
-      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+        <ThemeToggle />
         <div className="flex items-center gap-2.5">
           <div className="flex size-9 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground">
             {user.initials}
