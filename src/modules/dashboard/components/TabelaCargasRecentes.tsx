@@ -1,27 +1,33 @@
 'use client';
 
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import type { CargaQuimicaResumo } from '@/modules/cargaQuimica/models/cargaQuimica';
 import { estilosStatusCarga } from '@/modules/cargaQuimica/services/cargaQuimica.service';
-import { ArrowRight, Search } from 'lucide-react';
-import { Badge } from '@/shared/components/ui/badge';
-import { Button } from '@/shared/components/ui/button';
+import CargaQuimicaFilters, {
+  type StatusCargaFiltro,
+} from '@/shared/components/cargas/CargaQuimicaFilters';
 import DataTable, {
   type DataTableColumn,
 } from '@/shared/components/data-display/DataTable';
-import { Input } from '@/shared/components/ui/input';
-import type { CargaQuimicaResumo } from '@/modules/cargaQuimica/models/cargaQuimica';
-
+import { Badge } from '@/shared/components/ui/badge';
+import { Button } from '@/shared/components/ui/button';
 import CargaActionButton, { type CargaAction } from './CargaActionButton';
 
 interface TabelaCargasRecentesProps {
   loads: CargaQuimicaResumo[];
   totalLoads: number;
   search: string;
+  onSearchChange: (value: string) => void;
+  statusFilter: StatusCargaFiltro;
+  onStatusFilterChange: (value: StatusCargaFiltro) => void;
+  hasActiveFilters: boolean;
+  onClearFilters: () => void;
   onAction?: (
     load: CargaQuimicaResumo,
     action: CargaAction,
     reason: string,
   ) => Promise<void>;
-  onSearchChange: (value: string) => void;
 }
 
 function LoadStatus({
@@ -41,14 +47,24 @@ function TabelaCargasRecentes({
   totalLoads,
   search,
   onSearchChange,
+  statusFilter,
+  onStatusFilterChange,
+  hasActiveFilters,
+  onClearFilters,
   onAction,
 }: TabelaCargasRecentesProps) {
   const columns: DataTableColumn<CargaQuimicaResumo>[] = [
     {
       key: 'code',
       header: 'Carga',
-      render: (load) => load.code,
-      className: 'font-medium',
+      render: (load) => (
+        <Link
+          href={`/cargas/${load.id}`}
+          className="font-medium text-primary hover:underline"
+        >
+          {load.code}
+        </Link>
+      ),
     },
     {
       key: 'product',
@@ -63,9 +79,9 @@ function TabelaCargasRecentes({
       ),
     },
     {
-      key: 'origin',
-      header: 'Origem',
-      render: (load) => load.origin,
+      key: 'destino',
+      header: 'Destino',
+      render: (load) => load.destino,
       className: 'text-muted-foreground',
     },
     {
@@ -123,30 +139,29 @@ function TabelaCargasRecentes({
         description="Acompanhe as últimas movimentações do terminal."
         rows={loads}
         columns={columns}
-        getRowKey={(load) => load.code}
+        getRowKey={(load) => load.id}
         minWidth="760px"
-        emptyMessage={`Nenhuma carga encontrada para “${search}”.`}
+        emptyMessage="Nenhuma carga química registrada."
+        filteredEmptyMessage="Nenhuma carga corresponde aos filtros selecionados."
+        hasActiveFilters={hasActiveFilters}
+        onClearFilters={onClearFilters}
         toolbar={
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <div className="relative sm:w-64">
-              <Search
-                className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-                aria-hidden="true"
-              />
-              <Input
-                aria-label="Buscar cargas"
-                placeholder="Buscar carga ou produto..."
-                value={search}
-                onChange={(event) => onSearchChange(event.target.value)}
-                className="h-9 bg-background pl-9"
-              />
-            </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <CargaQuimicaFilters
+              search={search}
+              onSearchChange={onSearchChange}
+              statusFilter={statusFilter}
+              onStatusFilterChange={onStatusFilterChange}
+            />
             <Button
+              asChild
               variant="outline"
               size="icon"
               aria-label="Ver todas as cargas"
             >
-              <ArrowRight aria-hidden="true" />
+              <Link href="/cargas">
+                <ArrowRight aria-hidden="true" />
+              </Link>
             </Button>
           </div>
         }
@@ -155,13 +170,13 @@ function TabelaCargasRecentes({
             <span>
               Exibindo {loads.length} de {totalLoads} cargas
             </span>
-            <a
-              href="#loads"
+            <Link
+              href="/cargas"
               className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
             >
               Ver todas
               <ArrowRight className="size-3.5" aria-hidden="true" />
-            </a>
+            </Link>
           </>
         }
       />

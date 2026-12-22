@@ -1,26 +1,33 @@
 'use client';
 
-import { Feedback, LoadingState } from '@/shared/components/feedback/Feedback';
-import { Title } from '@/shared/components/layout/Title';
-import { Boxes, FlaskConical, Ship, CircleAlert } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { Boxes, CircleAlert, FlaskConical, Ship } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type {
+  CargaQuimicaResponseDto,
+  StatusCarga,
+} from '@/infrastructure/backend/dtos/cargaQuimica.dtos';
 import { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
-import type { CargaAction } from '@/modules/dashboard/components/CargaActionButton';
-import type { CargaQuimicaResumo } from '@/modules/cargaQuimica/models/cargaQuimica';
 import { listAllPages } from '@/infrastructure/backend/listAllPages';
-import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
 import { cargaQuimicaApiRoutes } from '@/infrastructure/backend/routes/cargaQuimica.routes';
 import { produtoQuimicoApiRoutes } from '@/infrastructure/backend/routes/produtoQuimico.routes';
-import type { CargaQuimicaResponseDto } from '@/infrastructure/backend/dtos/cargaQuimica.dtos';
+import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
+import type { CargaQuimicaResumo } from '@/modules/cargaQuimica/models/cargaQuimica';
 import {
-  rotulosStatusCarga,
+  estilosStatusCarga,
   paraCargaQuimicaResumo,
+  rotulosStatusCarga,
 } from '@/modules/cargaQuimica/services/cargaQuimica.service';
+import type { CargaAction } from '@/modules/dashboard/components/CargaActionButton';
+import TabelaCargasRecentes from '@/modules/dashboard/components/TabelaCargasRecentes';
+import type { StatusCargaFiltro } from '@/shared/components/cargas/CargaQuimicaFilters';
 import ActivityChartCard from '@/shared/components/data-display/ActivityChartCard';
 import MetricGrid, {
   type MetricItem,
 } from '@/shared/components/data-display/MetricGrid';
+import { Feedback, LoadingState } from '@/shared/components/feedback/Feedback';
+import { Title } from '@/shared/components/layout/Title';
+import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import {
   Card,
@@ -28,10 +35,15 @@ import {
   CardHeader,
   CardTitle,
 } from '@/shared/components/ui/card';
-import TabelaCargasRecentes from '@/modules/dashboard/components/TabelaCargasRecentes';
+
+const statusEntries = Object.entries(rotulosStatusCarga) as [
+  StatusCarga,
+  string,
+][];
 
 function DashboardPage() {
   const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<StatusCargaFiltro>('TODOS');
   const [actionSuccess, setActionSuccess] = useState('');
   const [data, setData] = useState<{
     loads: CargaQuimicaResponseDto[];
@@ -42,6 +54,7 @@ function DashboardPage() {
   const user = useCurrentUser();
   const canManageLoads =
     user.role === UserRole.ADMINISTRADOR || user.role === UserRole.OPERADOR;
+
   useEffect(() => {
     let isEffectActive = true;
     Promise.all([
@@ -102,6 +115,11 @@ function DashboardPage() {
     }
   }
 
+  function handleClearFilters() {
+    setSearch('');
+    setStatusFilter('TODOS');
+  }
+
   const loads = data?.loads ?? [];
   const activeLoads = loads.filter(
     (load) => !['FINALIZADA', 'CANCELADA'].includes(load.statusCarga),
@@ -134,7 +152,7 @@ function DashboardPage() {
       change: '',
       detail: 'Operações concluídas',
       icon: Boxes,
-      tone: 'bg-chart-3/20 text-amber-700 dark:text-amber-400',
+      tone: 'bg-chart-3/20 text-amber-700',
     },
     {
       label: 'Cargas bloqueadas',
@@ -151,11 +169,18 @@ function DashboardPage() {
     .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
     .map(paraCargaQuimicaResumo);
   const normalizedSearch = search.trim().toLocaleLowerCase('pt-BR');
-  const filteredLoads = recentLoads.filter((load) =>
-    `${load.code} ${load.product} ${load.origin} ${load.status}`
+  const hasActiveFilters =
+    normalizedSearch.length > 0 || statusFilter !== 'TODOS';
+  const filteredLoads = recentLoads.filter((load) => {
+    const matchesStatus =
+      statusFilter === 'TODOS' || load.statusCode === statusFilter;
+    if (!matchesStatus) return false;
+    if (!normalizedSearch) return true;
+
+    return `${load.code} ${load.product} ${load.destino} ${load.status}`
       .toLocaleLowerCase('pt-BR')
-      .includes(normalizedSearch),
-  );
+      .includes(normalizedSearch);
+  });
   const days = Array.from({ length: 7 }, (_, index) => {
     const date = new Date();
     date.setHours(0, 0, 0, 0);
@@ -212,12 +237,21 @@ function DashboardPage() {
                 <CardTitle>Cargas por status</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                {Object.entries(rotulosStatusCarga).map(([status, label]) => (
+                {statusEntries.map(([status, label]) => (
                   <div
                     key={status}
-                    className="flex justify-between gap-3 text-sm"
+                    className="flex items-center justify-between gap-3 text-sm"
                   >
-                    <span>{label}</span>
+                    <Badge
+                      variant="outline"
+                      className={estilosStatusCarga[status]}
+                    >
+                      <span
+                        className="size-1.5 rounded-full bg-current"
+                        aria-hidden="true"
+                      />
+                      {label}
+                    </Badge>
                     <strong>
                       {
                         loads.filter((load) => load.statusCarga === status)
@@ -237,6 +271,10 @@ function DashboardPage() {
             totalLoads={recentLoads.length}
             search={search}
             onSearchChange={setSearch}
+            statusFilter={statusFilter}
+            onStatusFilterChange={setStatusFilter}
+            hasActiveFilters={hasActiveFilters}
+            onClearFilters={handleClearFilters}
             onAction={canManageLoads ? handleLoadAction : undefined}
           />
         </>
@@ -244,4 +282,5 @@ function DashboardPage() {
     </>
   );
 }
+
 export default DashboardPage;
