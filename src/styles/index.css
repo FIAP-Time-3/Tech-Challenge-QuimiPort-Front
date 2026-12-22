@@ -84,6 +84,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.18 0.018 165);
   --foreground: oklch(0.96 0.01 155);
   --card: oklch(0.22 0.02 165);
