@@ -60,10 +60,10 @@ export function getMenuItems(
     },
     {
       label: 'Cargas Químicas',
-      href: '/#loads',
+      href: '/cargas',
       icon: Ship,
       roles: allRoles,
-      active: location.pathname === '/' && location.hash === '#loads',
+      active: location.pathname.startsWith('/cargas'),
     },
   ];
 
