@@ -2,7 +2,7 @@
 
 import { ArrowLeft, Pencil, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
 import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
 import CargaDocumentosCard from '@/modules/cargaQuimica/components/CargaDocumentosCard';
@@ -19,9 +19,14 @@ import {
 import { buscarCargaQuimica } from '@/modules/cargaQuimica/use-cases/buscarCargaQuimica';
 import {
   ErrorState,
+  Feedback,
   LoadingState,
 } from '@/shared/components/feedback/Feedback';
 import { statusStyles } from '@/shared/components/feedback/statusStyles';
+import {
+  clearCargaMessage,
+  readCargaMessage,
+} from '@/shared/navigation/navigationFlash.storage';
 import { Title } from '@/shared/components/layout/Title';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
@@ -42,6 +47,11 @@ function DetalhesCargaQuimica({ id }: { id: number }) {
     role === UserRole.ADMINISTRADOR || role === UserRole.OPERADOR;
   const { state, retry } = useCargaQuimica(id);
   const [updatedCarga, setUpdatedCarga] = useState<CargaQuimica | null>(null);
+  const [flashMessage] = useState(() => readCargaMessage());
+
+  useEffect(() => {
+    clearCargaMessage();
+  }, []);
 
   const carga = state.kind === 'loaded' ? (updatedCarga ?? state.data) : null;
 
@@ -91,6 +101,8 @@ function DetalhesCargaQuimica({ id }: { id: number }) {
       >
         {carga ? `Carga ${carga.codigo}` : 'Detalhes da carga'}
       </Title>
+
+      {flashMessage && <Feedback variant="success">{flashMessage}</Feedback>}
 
       {state.kind === 'loading' && (
         <LoadingState>Carregando dados da carga...</LoadingState>

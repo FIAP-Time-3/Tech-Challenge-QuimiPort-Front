@@ -6,6 +6,7 @@ export interface LoginFlashState {
 
 const loginFlashStorageKey = 'quimiport.login-flash';
 const productMessageStorageKey = 'quimiport.product-message';
+const cargaMessageStorageKey = 'quimiport.carga-message';
 
 let explicitLogoutPending = false;
 
@@ -74,6 +75,33 @@ export function clearProductMessage(): void {
   if (typeof window === 'undefined') return;
   try {
     window.sessionStorage.removeItem(productMessageStorageKey);
+  } catch {
+    // Ignore storage errors in restricted browsing modes.
+  }
+}
+
+export function setCargaMessage(message: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(cargaMessageStorageKey, message);
+  } catch {
+    // Ignore storage errors in restricted browsing modes.
+  }
+}
+
+export function readCargaMessage(): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    return window.sessionStorage.getItem(cargaMessageStorageKey) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+export function clearCargaMessage(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.removeItem(cargaMessageStorageKey);
   } catch {
     // Ignore storage errors in restricted browsing modes.
   }
