@@ -1,5 +1,6 @@
 export interface CreateOrUpdateProdutoQuimicoRequestDto {
   nome: string;
+  numeroONU: string;
   descricao?: string;
   classeRisco: number;
   status?: boolean;
@@ -8,6 +9,7 @@ export interface CreateOrUpdateProdutoQuimicoRequestDto {
 export interface ProdutoQuimicoResponseDto {
   id: number;
   nome: string;
+  numeroONU: string;
   descricao: string | null;
   classeRisco: number;
   status: boolean;
