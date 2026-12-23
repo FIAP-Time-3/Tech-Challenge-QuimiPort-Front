@@ -24,6 +24,12 @@ interface ProdutoQuimicoTableProps {
   onDelete: (product: ProdutoQuimico) => Promise<void>;
 }
 
+type ProdutoComNumeroONU = ProdutoQuimico & { numeroONU?: string | null };
+
+function obterNumeroONU(produto: ProdutoQuimico): string {
+  return (produto as ProdutoComNumeroONU).numeroONU ?? '';
+}
+
 function ProdutoQuimicoTable({
   canManage,
   statusFilter,
@@ -34,6 +40,29 @@ function ProdutoQuimicoTable({
   onSearchChange,
   onDelete,
 }: ProdutoQuimicoTableProps) {
+  const normalizedSearch = search.trim().toLocaleLowerCase('pt-BR');
+  const hasActiveFilters =
+    normalizedSearch.length > 0 || statusFilter !== 'all';
+
+  const visibleProducts = products.filter((product) => {
+    const matchesStatus =
+      statusFilter === 'all' || product.status === (statusFilter === 'active');
+    const searchableText = [
+      product.nome,
+      product.descricao,
+      obterNumeroONU(product),
+      product.classeRisco,
+    ]
+      .join(' ')
+      .toLocaleLowerCase('pt-BR');
+    return matchesStatus && searchableText.includes(normalizedSearch);
+  });
+
+  function handleClearFilters() {
+    onSearchChange('');
+    onStatusFilterChange('all');
+  }
+
   const columns: DataTableColumn<ProdutoQuimico>[] = [
     {
       key: 'nome',
@@ -53,6 +82,12 @@ function ProdutoQuimicoTable({
           )}
         </div>
       ),
+    },
+    {
+      key: 'numeroONU',
+      header: 'Número ONU',
+      className: 'whitespace-nowrap',
+      render: (product) => obterNumeroONU(product),
     },
     {
       key: 'classeRisco',
@@ -125,15 +160,14 @@ function ProdutoQuimicoTable({
     <DataTable
       title="Produtos cadastrados"
       description="Consulte e gerencie os produtos químicos do terminal."
-      rows={products}
+      rows={visibleProducts}
       columns={columns}
       getRowKey={(product) => product.id}
-      minWidth="680px"
-      emptyMessage={
-        totalProducts === 0
-          ? 'Nenhum produto cadastrado.'
-          : 'Nenhum produto corresponde aos filtros selecionados.'
-      }
+      minWidth="800px"
+      emptyMessage="Nenhum produto cadastrado."
+      filteredEmptyMessage="Nenhum produto corresponde aos filtros selecionados."
+      hasActiveFilters={hasActiveFilters}
+      onClearFilters={handleClearFilters}
       toolbar={
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative sm:w-72">
@@ -143,7 +177,7 @@ function ProdutoQuimicoTable({
             />
             <Input
               aria-label="Buscar produtos"
-              placeholder="Buscar por nome ou classe..."
+              placeholder="Buscar por nome, ONU ou classe..."
               value={search}
               onChange={(event) => onSearchChange(event.target.value)}
               className="h-9 bg-background pl-9"
@@ -163,7 +197,7 @@ function ProdutoQuimicoTable({
       }
       footer={
         <span>
-          Exibindo {products.length} de {totalProducts} produtos
+          Exibindo {visibleProducts.length} de {totalProducts} produtos
         </span>
       }
     />

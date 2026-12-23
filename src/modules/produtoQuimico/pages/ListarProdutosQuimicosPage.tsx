@@ -61,7 +61,7 @@ function ListarProdutosQuimicosPage() {
     (product) =>
       (statusFilter === 'all' ||
         product.status === (statusFilter === 'active')) &&
-      `${product.nome} ${product.descricao} ${product.classeRisco}`
+      `${product.nome} ${product.numeroONU} ${product.descricao} ${product.classeRisco}`
         .toLocaleLowerCase('pt-BR')
         .includes(normalizedSearch),
   );

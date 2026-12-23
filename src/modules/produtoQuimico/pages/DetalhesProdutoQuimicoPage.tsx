@@ -18,19 +18,24 @@ import { ProdutoQuimicoLoadState } from '@/modules/produtoQuimico/components/Pro
 import { useProdutoQuimico } from '@/modules/produtoQuimico/hooks/useProdutoQuimico';
 import { inativarProdutoQuimico } from '@/modules/produtoQuimico/use-cases/inativarProdutoQuimico';
 import { mensagemErroProdutoQuimico } from '@/modules/produtoQuimico/services/produtoQuimico.errors';
+import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
+import { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
 
 export default function DetalhesProdutoQuimicoPage({ id }: { id: string }) {
   return <DetalhesProdutoQuimico key={id} id={Number(id)} />;
 }
 
 function DetalhesProdutoQuimico({ id }: { id: number }) {
+  const { role } = useCurrentUser();
+  const canManage =
+    role === UserRole.ADMINISTRADOR || role === UserRole.OPERADOR;
   const { state, retry } = useProdutoQuimico(id);
   const [isDeactivateDialogOpen, setIsDeactivateDialogOpen] = useState(false);
   const [isDeactivating, setIsDeactivating] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   async function handleDeactivate() {
-    if (isDeactivating) return;
+    if (!canManage || isDeactivating) return;
     setIsDeactivating(true);
     setError('');
     setSuccess('');
@@ -63,7 +68,7 @@ function DetalhesProdutoQuimico({ id }: { id: number }) {
                 Voltar
               </Link>
             </Button>
-            {state.kind === 'loaded' && (
+            {canManage && state.kind === 'loaded' && (
               <Button asChild>
                 <Link href={`/produtos/${id}/editar`}>
                   <Pencil aria-hidden="true" />
@@ -100,6 +105,12 @@ function DetalhesProdutoQuimico({ id }: { id: number }) {
                   <dd className="mt-1 font-medium">{state.product.nome}</dd>
                 </div>
                 <div>
+                  <dt className="text-sm text-muted-foreground">Número ONU</dt>
+                  <dd className="mt-1 font-medium">
+                    {state.product.numeroONU}
+                  </dd>
+                </div>
+                <div>
                   <dt className="text-sm text-muted-foreground">
                     Classe de risco ONU
                   </dt>
@@ -132,7 +143,7 @@ function DetalhesProdutoQuimico({ id }: { id: number }) {
               </dl>
             </CardContent>
           </Card>
-          {state.product.status && (
+          {canManage && state.product.status && (
             <Card>
               <CardHeader>
                 <CardTitle>Disponibilidade para novas cargas</CardTitle>
@@ -154,17 +165,19 @@ function DetalhesProdutoQuimico({ id }: { id: number }) {
           )}
         </>
       )}
-      <ConfirmDialog
-        open={isDeactivateDialogOpen}
-        title="Inativar produto?"
-        description="O produto deixará de estar disponível para novas cargas. Você pode reativá-lo pela edição."
-        confirmLabel={isDeactivating ? 'Inativando...' : 'Inativar produto'}
-        pending={isDeactivating}
-        onOpenChange={(open) => {
-          if (!isDeactivating) setIsDeactivateDialogOpen(open);
-        }}
-        onConfirm={handleDeactivate}
-      />
+      {canManage && (
+        <ConfirmDialog
+          open={isDeactivateDialogOpen}
+          title="Inativar produto?"
+          description="O produto deixará de estar disponível para novas cargas. Você pode reativá-lo pela edição."
+          confirmLabel={isDeactivating ? 'Inativando...' : 'Inativar produto'}
+          pending={isDeactivating}
+          onOpenChange={(open) => {
+            if (!isDeactivating) setIsDeactivateDialogOpen(open);
+          }}
+          onConfirm={handleDeactivate}
+        />
+      )}
     </>
   );
 }

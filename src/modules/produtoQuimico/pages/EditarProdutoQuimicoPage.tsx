@@ -49,6 +49,7 @@ function EditarProdutoQuimico({ productId }: { productId: number }) {
           title="Dados do produto"
           initialValue={{
             nome: state.product.nome,
+            numeroONU: state.product.numeroONU,
             descricao: state.product.descricao,
             classeRisco: state.product.classeRisco,
             status: state.product.status,
