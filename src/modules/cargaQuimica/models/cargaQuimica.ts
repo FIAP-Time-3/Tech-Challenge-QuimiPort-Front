@@ -4,6 +4,8 @@ import type {
   UnidadeMedida,
 } from '@/infrastructure/backend/dtos/cargaQuimica.dtos';
 
+import type { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
+
 export type { StatusCarga, TipoDocumento };
 
 export interface ProdutoResumoCarga {
@@ -18,6 +20,13 @@ export interface ResponsavelTecnicoCarga {
   id: number;
   name: string;
   email: string;
+}
+
+// Usuário que pode ser escolhido como responsável técnico no cadastro da carga
+export interface ResponsavelTecnicoOpcao {
+  id: number;
+  name: string;
+  role: UserRole;
 }
 
 export interface DocumentoCarga {
