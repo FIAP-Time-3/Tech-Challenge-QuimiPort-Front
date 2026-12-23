@@ -1,6 +1,8 @@
 import axios, { type AxiosHeaderValue } from 'axios';
 import { listAllPages } from '@/infrastructure/backend/listAllPages';
 import { cargaQuimicaApiRoutes } from '@/infrastructure/backend/routes/cargaQuimica.routes';
+import { userApiRoutes } from '@/infrastructure/backend/routes/user.routes';
+import type { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
 import type {
   CargaQuimicaResponseDto,
   ListCargaQuimicaQueryDto,
@@ -19,6 +21,7 @@ import type {
   DocumentoDownload,
   ListarCargasQuimicasParams,
   MovimentacaoCarga,
+  ResponsavelTecnicoOpcao,
   TransicoesCarga,
 } from '@/modules/cargaQuimica/models/cargaQuimica';
 
@@ -174,6 +177,28 @@ export async function listarCargasQuimicas(
     total: data.total,
     totalPages: data.totalPages,
   };
+}
+
+// Responsáveis técnicos possíveis: operadores e administradores ativos
+export async function listarResponsaveisTecnicos(): Promise<
+  ResponsavelTecnicoOpcao[]
+> {
+  const perfis: UserRole[] = ['OPERADOR', 'ADMINISTRADOR'];
+  const listas = await Promise.all(
+    perfis.map((perfil) =>
+      listAllPages((params) => userApiRoutes.findAll(perfil, params)),
+    ),
+  );
+
+  return listas
+    .flat()
+    .filter((usuario) => usuario.status)
+    .map((usuario) => ({
+      id: usuario.id,
+      name: usuario.name,
+      role: usuario.role,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
 }
 
 export async function buscarCargaQuimica(

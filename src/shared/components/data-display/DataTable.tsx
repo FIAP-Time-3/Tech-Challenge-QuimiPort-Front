@@ -16,7 +16,7 @@ import {
   TableCell,
 } from '@/shared/components/ui/table';
 import { Inbox, RotateCcw, SearchX } from 'lucide-react';
-import { Button } from '../ui/button';
+import { Button } from '@/shared/components/ui/button';
 
 export interface DataTableColumn<Row> {
   key: string;

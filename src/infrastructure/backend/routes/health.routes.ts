@@ -1,8 +1,8 @@
-import { api } from '../api';
+import { api } from '@/infrastructure/backend/api';
 import type {
   DbHealthResponseDto,
   HealthResponseDto,
-} from '../dtos/health.dtos';
+} from '@/infrastructure/backend/dtos/health.dtos';
 
 const baseUrl = 'health';
 

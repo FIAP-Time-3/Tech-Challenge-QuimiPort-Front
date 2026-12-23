@@ -1,5 +1,8 @@
-import { api } from '../api';
-import type { UserPasswordChangeDto, UserResponseDto } from '../dtos/user.dtos';
+import { api } from '@/infrastructure/backend/api';
+import type {
+  UserPasswordChangeDto,
+  UserResponseDto,
+} from '@/infrastructure/backend/dtos/user.dtos';
 
 export const meApiRoutes = {
   getMe: () => {
