@@ -9,7 +9,7 @@ import {
 import { normalizeApiError } from '@/shared/lib/apiErrors';
 import { createContext, FC, ReactNode, useContext, useState } from 'react';
 
-type Campo = keyof CargaQuimicaFormValues;
+export type Campo = keyof CargaQuimicaFormValues;
 type Erros = Partial<Record<Campo, string>>;
 
 // ordem visual do formulário, usada para focar o primeiro campo com erro

@@ -1,6 +1,7 @@
 'use client';
 
 import type { FormEvent } from 'react';
+import CargaFormField from '@/modules/cargaQuimica/components/form/CargaFormField';
 import { useCargaForm } from '@/modules/cargaQuimica/components/form/CargaFormContext';
 import ResumoProdutoCarga from '@/modules/cargaQuimica/components/form/ResumoProdutoCarga';
 import { useProdutosAtivos } from '@/modules/cargaQuimica/hooks/useProdutosAtivos';
@@ -8,10 +9,8 @@ import { useResponsaveisTecnicos } from '@/modules/cargaQuimica/hooks/useRespons
 import { rotulosPerfilResponsavel } from '@/modules/cargaQuimica/services/cargaQuimica.service';
 import {
   ErrorState,
-  FieldError,
   getFieldA11yProps,
 } from '@/shared/components/feedback/Feedback';
-import { Label } from '@/shared/components/ui/label';
 import { NativeSelect } from '@/shared/components/ui/native-select';
 import { Input } from '@/shared/components/ui/input';
 import { UnidadeMedida } from '@/infrastructure/backend/dtos/cargaQuimica.dtos';
@@ -23,21 +22,6 @@ const CargaQuimicaForm = () => {
   const { state: produtos, retry } = useProdutosAtivos();
   const { state: responsaveis, retry: retryResponsaveis } =
     useResponsaveisTecnicos();
-
-  const responsavelA11y = getFieldA11yProps(
-    'responsavelTecnicoId',
-    errors.responsavelTecnicoId,
-  );
-  const dataEntradaA11y = getFieldA11yProps(
-    'dataEntrada',
-    errors.dataEntrada,
-    'dataEntrada-ajuda',
-  );
-
-  const produtoA11y = getFieldA11yProps(
-    'produtoQuimicoId',
-    errors.produtoQuimicoId,
-  );
 
   const unidadeMedidaOptions = Object.values(UnidadeMedida).map((unidade) => (
     <option key={unidade} value={unidade}>
@@ -61,12 +45,19 @@ const CargaQuimicaForm = () => {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-2"
+      className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2"
     >
       {/* Produto químico: ocupa as 2 colunas */}
-      <div className="flex flex-col gap-2 w-full md:col-span-2">
-        <Label htmlFor="produtoQuimicoId">Produto químico</Label>
-
+      <CargaFormField
+        name="produtoQuimicoId"
+        label="Produto químico"
+        className="md:col-span-2"
+        rodape={
+          produtoSelecionado && (
+            <ResumoProdutoCarga classeRisco={produtoSelecionado.classeRisco} />
+          )
+        }
+      >
         {produtos.kind === 'error' ? (
           <ErrorState message={produtos.message} onRetry={retry} />
         ) : (
@@ -80,7 +71,8 @@ const CargaQuimicaForm = () => {
             onBlur={() => validateField('produtoQuimicoId')}
             disabled={saving || produtos.kind === 'loading'}
             className="w-full!"
-            {...produtoA11y.inputProps}
+            {...getFieldA11yProps('produtoQuimicoId', errors.produtoQuimicoId)
+              .inputProps}
           >
             <option value="" disabled>
               {produtos.kind === 'loading'
@@ -95,19 +87,9 @@ const CargaQuimicaForm = () => {
               ))}
           </NativeSelect>
         )}
+      </CargaFormField>
 
-        <FieldError
-          id={produtoA11y.errorId}
-          message={errors.produtoQuimicoId}
-        />
-
-        {produtoSelecionado && (
-          <ResumoProdutoCarga classeRisco={produtoSelecionado.classeRisco} />
-        )}
-      </div>
-
-      <div className="flex flex-col gap-2 w-full mt-2">
-        <Label htmlFor="quantidade">Quantidade</Label>
+      <CargaFormField name="quantidade" label="Quantidade">
         <Input
           id="quantidade"
           name="quantidade"
@@ -118,13 +100,9 @@ const CargaQuimicaForm = () => {
           disabled={saving}
           {...getFieldA11yProps('quantidade', errors.quantidade).inputProps}
         />
-        <FieldError
-          id={getFieldA11yProps('quantidade', errors.quantidade).errorId}
-          message={errors.quantidade}
-        />
-      </div>
-      <div className="flex flex-col gap-2 w-full mt-2">
-        <Label htmlFor="unidadeMedida">Unidade de medida</Label>
+      </CargaFormField>
+
+      <CargaFormField name="unidadeMedida" label="Unidade de medida">
         <NativeSelect
           id="unidadeMedida"
           name="unidadeMedida"
@@ -141,13 +119,9 @@ const CargaQuimicaForm = () => {
           </option>
           {unidadeMedidaOptions}
         </NativeSelect>
-        <FieldError
-          id={getFieldA11yProps('unidadeMedida', errors.unidadeMedida).errorId}
-          message={errors.unidadeMedida}
-        />
-      </div>
-      <div className="flex flex-col gap-2 w-full mt-2">
-        <Label htmlFor="origem">Origem</Label>
+      </CargaFormField>
+
+      <CargaFormField name="origem" label="Origem">
         <Input
           id="origem"
           name="origem"
@@ -158,13 +132,9 @@ const CargaQuimicaForm = () => {
           disabled={saving}
           {...getFieldA11yProps('origem', errors.origem).inputProps}
         />
-        <FieldError
-          id={getFieldA11yProps('origem', errors.origem).errorId}
-          message={errors.origem}
-        />
-      </div>
-      <div className="flex flex-col gap-2 w-full mt-2">
-        <Label htmlFor="destino">Destino</Label>
+      </CargaFormField>
+
+      <CargaFormField name="destino" label="Destino">
         <Input
           id="destino"
           name="destino"
@@ -175,16 +145,9 @@ const CargaQuimicaForm = () => {
           disabled={saving}
           {...getFieldA11yProps('destino', errors.destino).inputProps}
         />
-        <FieldError
-          id={getFieldA11yProps('destino', errors.destino).errorId}
-          message={errors.destino}
-        />
-      </div>
+      </CargaFormField>
 
-      {/* Responsável técnico */}
-      <div className="flex flex-col gap-2 w-full mt-2">
-        <Label htmlFor="responsavelTecnicoId">Responsável técnico</Label>
-
+      <CargaFormField name="responsavelTecnicoId" label="Responsável técnico">
         {responsaveis.kind === 'error' ? (
           <ErrorState
             message={responsaveis.message}
@@ -201,7 +164,10 @@ const CargaQuimicaForm = () => {
             onBlur={() => validateField('responsavelTecnicoId')}
             disabled={saving || responsaveis.kind === 'loading'}
             className="w-full"
-            {...responsavelA11y.inputProps}
+            {...getFieldA11yProps(
+              'responsavelTecnicoId',
+              errors.responsavelTecnicoId,
+            ).inputProps}
           >
             <option value="" disabled>
               {responsaveis.kind === 'loading'
@@ -217,16 +183,13 @@ const CargaQuimicaForm = () => {
               ))}
           </NativeSelect>
         )}
+      </CargaFormField>
 
-        <FieldError
-          id={responsavelA11y.errorId}
-          message={errors.responsavelTecnicoId}
-        />
-      </div>
-
-      {/* Data de entrada (opcional) */}
-      <div className="flex flex-col gap-2 w-full mt-2">
-        <Label htmlFor="dataEntrada">Data de entrada (opcional)</Label>
+      <CargaFormField
+        name="dataEntrada"
+        label="Data de entrada (opcional)"
+        ajuda="Em branco, vale o momento do registro."
+      >
         <Input
           id="dataEntrada"
           name="dataEntrada"
@@ -235,13 +198,13 @@ const CargaQuimicaForm = () => {
           onChange={(event) => setField('dataEntrada', event.target.value)}
           onBlur={() => validateField('dataEntrada')}
           disabled={saving}
-          {...dataEntradaA11y.inputProps}
+          {...getFieldA11yProps(
+            'dataEntrada',
+            errors.dataEntrada,
+            'dataEntrada-ajuda',
+          ).inputProps}
         />
-        <p id="dataEntrada-ajuda" className="text-xs text-muted-foreground">
-          Em branco, vale o momento do registro.
-        </p>
-        <FieldError id={dataEntradaA11y.errorId} message={errors.dataEntrada} />
-      </div>
+      </CargaFormField>
     </form>
   );
 };
