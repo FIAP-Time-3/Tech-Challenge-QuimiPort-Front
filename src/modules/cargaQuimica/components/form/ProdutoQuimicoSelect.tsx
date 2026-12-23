@@ -33,7 +33,10 @@ const ProdutoQuimicoSelect = () => {
       }
     >
       {produtos.kind === 'error' ? (
-        <ErrorState message={produtos.message} onRetry={retry} />
+        // id + tabIndex: o foco do submit e o Label ainda encontram o campo
+        <div id="produtoQuimicoId" tabIndex={-1}>
+          <ErrorState message={produtos.message} onRetry={retry} />
+        </div>
       ) : (
         <NativeSelect
           id="produtoQuimicoId"

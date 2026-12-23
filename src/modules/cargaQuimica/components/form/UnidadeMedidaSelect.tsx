@@ -26,7 +26,7 @@ const UnidadeMedidaSelect = () => {
         onBlur={() => validateField('unidadeMedida')}
         disabled={saving}
         {...getFieldA11yProps('unidadeMedida', errors.unidadeMedida).inputProps}
-        className="w-full"
+        className="w-full!"
       >
         <option value="" disabled>
           Selecione uma unidade de medida

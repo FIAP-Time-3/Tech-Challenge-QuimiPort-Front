@@ -143,12 +143,6 @@ export async function listarCargasQuimicas(): Promise<CargaQuimica[]> {
   return data.map(paraCargaQuimica);
 }
 
-export const rotulosPerfilResponsavel: Record<UserRole, string> = {
-  ADMINISTRADOR: 'Administrador',
-  OPERADOR: 'Operador',
-  DESPACHANTE: 'Despachante',
-};
-
 // Responsáveis técnicos possíveis: operadores e administradores ativos
 export async function listarResponsaveisTecnicos(): Promise<
   ResponsavelTecnicoOpcao[]

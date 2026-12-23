@@ -1,7 +1,4 @@
-import { ArrowLeft } from 'lucide-react';
-import Link from 'next/link';
 import { Title } from '@/shared/components/layout/Title';
-import { Button } from '@/shared/components/ui/button';
 import { Card, CardContent } from '@/shared/components/ui/card';
 import BackButton from '@/shared/components/layout/BackButton';
 

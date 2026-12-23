@@ -6,12 +6,17 @@ import * as z from 'zod';
 export const cargaQuimicaFormSchema = z
   .object({
     produtoQuimicoId: z.string().nonempty('Selecione um produto químico'),
+    // Texto digitado: aceita "500", "12,5" ou "12.5". Notação científica
+    // ("1e999") e espaços sobrando são recusados antes de virar número.
     quantidade: z
       .string()
+      .trim()
+      .min(1, 'Informe a quantidade.')
+      .regex(/^\d+([.,]\d+)?$/, 'Informe um número válido, como 500 ou 12,5.')
       .transform((value) => Number(value.replace(',', '.')))
       .pipe(
         z
-          .number('Informe um número válido')
+          .number('Informe um número válido.')
           .positive('Informe uma quantidade maior que zero.'),
       ),
     unidadeMedida: z.enum(UnidadeMedida, 'Selecione uma unidade de medida'),

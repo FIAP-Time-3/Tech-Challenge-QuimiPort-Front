@@ -72,14 +72,30 @@ export const CargaFormProvider: FC<CargaFormProviderProps> = ({
 
   function setField(campo: Campo, valor: string) {
     setFormValues((atual) => ({ ...atual, [campo]: valor }));
-    setErrors((atual) => ({ ...atual, [campo]: undefined }));
+    setErrors((atual) => ({
+      ...atual,
+      [campo]: undefined,
+      // "destino ≠ origem" é um erro do destino: mudar a origem o invalida
+      ...(campo === 'origem' ? { destino: undefined } : {}),
+    }));
   }
 
   function validateField(campo: Campo) {
     const resultado = cargaQuimicaFormSchema.safeParse(formValues);
     if (resultado.success) return;
-    const mensagem = extrairErros(resultado.error.issues)[campo];
-    if (mensagem) setErrors((atual) => ({ ...atual, [campo]: mensagem }));
+
+    const todosErros = extrairErros(resultado.error.issues);
+    const campos: Campo[] = [campo];
+    // sair da origem também confere a regra com o destino (se já preenchido)
+    if (campo === 'origem' && formValues.destino) campos.push('destino');
+
+    setErrors((atual) => {
+      const proximo = { ...atual };
+      for (const item of campos) {
+        if (todosErros[item]) proximo[item] = todosErros[item];
+      }
+      return proximo;
+    });
   }
 
   async function submit() {

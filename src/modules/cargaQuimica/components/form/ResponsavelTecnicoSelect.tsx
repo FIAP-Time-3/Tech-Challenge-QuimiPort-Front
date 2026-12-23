@@ -3,7 +3,7 @@
 import { useCargaForm } from '@/modules/cargaQuimica/components/form/CargaFormContext';
 import CargaFormField from '@/modules/cargaQuimica/components/form/CargaFormField';
 import { useResponsaveisTecnicos } from '@/modules/cargaQuimica/hooks/useResponsaveisTecnicos';
-import { rotulosPerfilResponsavel } from '@/modules/cargaQuimica/services/cargaQuimica.service';
+import { rotulosPerfilResponsavel } from '@/modules/cargaQuimica/models/perfisResponsavel';
 import {
   ErrorState,
   getFieldA11yProps,
@@ -19,10 +19,13 @@ const ResponsavelTecnicoSelect = () => {
   return (
     <CargaFormField name="responsavelTecnicoId" label="Responsável técnico">
       {responsaveis.kind === 'error' ? (
-        <ErrorState
-          message={responsaveis.message}
-          onRetry={retryResponsaveis}
-        />
+        // id + tabIndex: o foco do submit e o Label ainda encontram o campo
+        <div id="responsavelTecnicoId" tabIndex={-1}>
+          <ErrorState
+            message={responsaveis.message}
+            onRetry={retryResponsaveis}
+          />
+        </div>
       ) : (
         <NativeSelect
           id="responsavelTecnicoId"
@@ -34,7 +37,7 @@ const ResponsavelTecnicoSelect = () => {
           }
           onBlur={() => validateField('responsavelTecnicoId')}
           disabled={saving || responsaveis.kind === 'loading'}
-          className="w-full"
+          className="w-full!"
           {...getFieldA11yProps(
             'responsavelTecnicoId',
             errors.responsavelTecnicoId,

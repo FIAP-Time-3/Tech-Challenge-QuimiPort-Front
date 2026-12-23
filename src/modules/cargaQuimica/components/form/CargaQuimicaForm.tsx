@@ -3,7 +3,10 @@
 import type { FormEvent } from 'react';
 import CargaFormField from '@/modules/cargaQuimica/components/form/CargaFormField';
 import { useCargaForm } from '@/modules/cargaQuimica/components/form/CargaFormContext';
-import { getFieldA11yProps } from '@/shared/components/feedback/Feedback';
+import {
+  Feedback,
+  getFieldA11yProps,
+} from '@/shared/components/feedback/Feedback';
 import { Input } from '@/shared/components/ui/input';
 import ProdutoQuimicoSelect from '@/modules/cargaQuimica/components/form/ProdutoQuimicoSelect';
 import ResponsavelTecnicoSelect from '@/modules/cargaQuimica/components/form/ResponsavelTecnicoSelect';
@@ -12,8 +15,15 @@ import { Button } from '@/shared/components/ui/button';
 
 // Fica dentro do CargaFormProvider, por isso pode usar useCargaForm()
 const CargaQuimicaForm = () => {
-  const { formValues, errors, saving, setField, validateField, submit } =
-    useCargaForm();
+  const {
+    formValues,
+    errors,
+    saving,
+    submitError,
+    setField,
+    validateField,
+    submit,
+  } = useCargaForm();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,9 +42,9 @@ const CargaQuimicaForm = () => {
         <Input
           id="quantidade"
           name="quantidade"
-          type="number"
-          min={0}
-          placeholder="Ex.: 500"
+          type="text"
+          inputMode="decimal"
+          placeholder="Ex.: 500 ou 12,5"
           required
           value={formValues.quantidade}
           onChange={(event) => setField('quantidade', event.target.value)}
@@ -98,6 +108,11 @@ const CargaQuimicaForm = () => {
           ).inputProps}
         />
       </CargaFormField>
+
+      {/* Erro geral da API (rede, 500, conflito que não é de um campo) */}
+      {submitError && (
+        <Feedback className="col-span-2 mt-2">{submitError}</Feedback>
+      )}
 
       <div className="mt-6 border border-border col-span-2" />
       {/* Actions buttons*/}
