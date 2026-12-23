@@ -11,6 +11,7 @@ import { useProdutoQuimico } from '@/modules/produtoQuimico/hooks/useProdutoQuim
 import { atualizarProdutoQuimico } from '@/modules/produtoQuimico/use-cases/atualizarProdutoQuimico';
 import type { ProdutoQuimicoInput } from '@/modules/produtoQuimico/models/produtoQuimico';
 import { setProductMessage } from '@/shared/navigation/navigationFlash.storage';
+import BackButton from '@/shared/components/layout/BackButton';
 
 function EditarProdutoQuimicoPage({ id }: { id: string }) {
   return <EditarProdutoQuimico key={id} productId={Number(id)} />;
@@ -33,14 +34,7 @@ function EditarProdutoQuimico({ productId }: { productId: number }) {
             ? `Atualize as informações de ${state.product.nome}.`
             : 'Atualize as informações do produto.'
         }
-        actions={
-          <Button asChild variant="outline">
-            <Link href="/produtos">
-              <ArrowLeft aria-hidden="true" />
-              Voltar
-            </Link>
-          </Button>
-        }
+        actions={<BackButton href="/produtos" />}
       >
         Editar produto
       </Title>

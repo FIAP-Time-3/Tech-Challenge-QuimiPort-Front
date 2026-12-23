@@ -18,6 +18,7 @@ import { ProdutoQuimicoLoadState } from '@/modules/produtoQuimico/components/Pro
 import { useProdutoQuimico } from '@/modules/produtoQuimico/hooks/useProdutoQuimico';
 import { inativarProdutoQuimico } from '@/modules/produtoQuimico/use-cases/inativarProdutoQuimico';
 import { mensagemErroProdutoQuimico } from '@/modules/produtoQuimico/services/produtoQuimico.errors';
+import BackButton from '@/shared/components/layout/BackButton';
 
 export default function DetalhesProdutoQuimicoPage({ id }: { id: string }) {
   return <DetalhesProdutoQuimico key={id} id={Number(id)} />;
@@ -57,12 +58,7 @@ function DetalhesProdutoQuimico({ id }: { id: number }) {
         description="Consulte os dados e a classificação do produto."
         actions={
           <>
-            <Button asChild variant="outline">
-              <Link href="/produtos">
-                <ArrowLeft aria-hidden="true" />
-                Voltar
-              </Link>
-            </Button>
+            <BackButton href="/produtos" />
             {state.kind === 'loaded' && (
               <Button asChild>
                 <Link href={`/produtos/${id}/editar`}>

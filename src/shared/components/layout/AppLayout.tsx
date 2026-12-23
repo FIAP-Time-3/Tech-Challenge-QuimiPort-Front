@@ -52,7 +52,7 @@ export function AppLayout({ children }: { children?: ReactNode }) {
           menuOpen={menuOpen}
         />
         <MainContent>{children}</MainContent>
-        <footer className="mx-auto w-full max-w-[1440px] px-4 pb-5 text-xs text-muted-foreground sm:px-8">
+        <footer className="w-full px-4 pb-5 text-xs text-muted-foreground sm:px-8">
           QuimiPort · Gestão segura de operações químicas
         </footer>
       </div>

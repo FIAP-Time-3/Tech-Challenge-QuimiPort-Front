@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Title } from '@/shared/components/layout/Title';
 import { Button } from '@/shared/components/ui/button';
 import { Card, CardContent } from '@/shared/components/ui/card';
+import BackButton from '@/shared/components/layout/BackButton';
 
 export default async function Page({
   params,
@@ -16,14 +17,7 @@ export default async function Page({
       <Title
         eyebrow="Operações e rastreabilidade"
         description={`Visualização provisória da carga #${id}.`}
-        actions={
-          <Button asChild variant="outline">
-            <Link href="/cargas">
-              <ArrowLeft aria-hidden="true" />
-              Voltar
-            </Link>
-          </Button>
-        }
+        actions={<BackButton href="/cargas" />}
       >
         Detalhes da carga
       </Title>
