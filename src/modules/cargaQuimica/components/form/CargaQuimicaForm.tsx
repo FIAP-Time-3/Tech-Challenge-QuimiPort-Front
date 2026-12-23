@@ -111,12 +111,12 @@ const CargaQuimicaForm = () => {
 
       {/* Erro geral da API (rede, 500, conflito que não é de um campo) */}
       {submitError && (
-        <Feedback className="col-span-2 mt-2">{submitError}</Feedback>
+        <Feedback className="md:col-span-2 mt-2">{submitError}</Feedback>
       )}
 
-      <div className="mt-6 border border-border col-span-2" />
+      <div className="mt-6 border border-border md:col-span-2" />
       {/* Actions buttons*/}
-      <div className="col-span-2 flex justify-end gap-4">
+      <div className="md:col-span-2 flex justify-end gap-4">
         <Button
           type="button"
           variant="outline"
