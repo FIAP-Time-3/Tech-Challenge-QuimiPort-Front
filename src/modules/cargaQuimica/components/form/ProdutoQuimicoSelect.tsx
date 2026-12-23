@@ -58,7 +58,9 @@ const ProdutoQuimicoSelect = () => {
           {produtos.kind === 'loaded' &&
             produtos.produtos.map((produto) => (
               <option key={produto.id} value={produto.id}>
-                {produto.nome} (classe {produto.classeRisco})
+                {produto.nome} (
+                {produto.numeroONU ? `ONU ${produto.numeroONU}, ` : ''}classe{' '}
+                {produto.classeRisco})
               </option>
             ))}
         </NativeSelect>

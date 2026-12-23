@@ -43,8 +43,8 @@ const CargaQuimicaForm = () => {
           id="quantidade"
           name="quantidade"
           type="text"
-          inputMode="decimal"
-          placeholder="Ex.: 500 ou 12,5"
+          inputMode="numeric"
+          placeholder="Ex.: 500"
           required
           value={formValues.quantidade}
           onChange={(event) => setField('quantidade', event.target.value)}

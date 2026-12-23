@@ -13,6 +13,7 @@ function paraProdutoQuimico(data: ProdutoQuimicoResponseDto): ProdutoQuimico {
     nome: data.nome,
     descricao: data.descricao ?? '',
     classeRisco: data.classeRisco,
+    numeroONU: data.numeroONU ?? '',
     status: data.status,
     createdAt: data.createdAt,
     updatedAt: data.updatedAt,

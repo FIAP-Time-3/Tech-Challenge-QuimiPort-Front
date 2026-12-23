@@ -1,3 +1,4 @@
+import CargaMensagemFlash from '@/modules/cargaQuimica/components/CargaMensagemFlash';
 import { Title } from '@/shared/components/layout/Title';
 import { Card, CardContent } from '@/shared/components/ui/card';
 import BackButton from '@/shared/components/layout/BackButton';
@@ -18,6 +19,8 @@ export default async function Page({
       >
         Detalhes da carga
       </Title>
+
+      <CargaMensagemFlash />
 
       <Card>
         <CardContent className="py-6 text-sm text-muted-foreground">

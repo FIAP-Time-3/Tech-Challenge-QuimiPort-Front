@@ -10,6 +10,7 @@ export interface ProdutoQuimicoResponseDto {
   nome: string;
   descricao: string | null;
   classeRisco: number;
+  numeroONU: string | null;
   status: boolean;
   createdAt: string;
   updatedAt: string;

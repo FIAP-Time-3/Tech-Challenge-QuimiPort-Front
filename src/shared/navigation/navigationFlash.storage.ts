@@ -78,3 +78,32 @@ export function clearProductMessage(): void {
     // Ignore storage errors in restricted browsing modes.
   }
 }
+
+const cargaMessageStorageKey = 'quimiport.carga-message';
+
+export function setCargaMessage(message: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(cargaMessageStorageKey, message);
+  } catch {
+    // Ignore storage errors in restricted browsing modes.
+  }
+}
+
+export function readCargaMessage(): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    return window.sessionStorage.getItem(cargaMessageStorageKey) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+export function clearCargaMessage(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.removeItem(cargaMessageStorageKey);
+  } catch {
+    // Ignore storage errors in restricted browsing modes.
+  }
+}

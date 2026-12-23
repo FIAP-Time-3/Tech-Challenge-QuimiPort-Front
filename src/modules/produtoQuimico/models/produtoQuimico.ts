@@ -3,6 +3,7 @@ export interface ProdutoQuimico {
   nome: string;
   descricao: string;
   classeRisco: number;
+  numeroONU: string;
   status: boolean;
   createdAt: string;
   updatedAt: string;
