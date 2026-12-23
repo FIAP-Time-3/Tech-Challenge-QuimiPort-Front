@@ -1,9 +1,10 @@
 import type {
+  CargaQuimicaSortColumn,
   StatusCarga,
   TipoDocumento,
 } from '@/infrastructure/backend/dtos/cargaQuimica.dtos';
 
-export type { StatusCarga, TipoDocumento };
+export type { CargaQuimicaSortColumn, StatusCarga, TipoDocumento };
 
 export interface ProdutoResumoCarga {
   id: number;
@@ -74,6 +75,23 @@ export interface CargaQuimicaFiltros {
   status?: StatusCarga | 'TODOS';
   classeRiscoONU?: number | null;
   responsavelTecnicoId?: number | null;
+}
+
+export interface ListarCargasQuimicasParams {
+  page?: number;
+  limit?: number;
+  column?: CargaQuimicaSortColumn;
+  order?: 'asc' | 'desc';
+  search?: string;
+  status?: StatusCarga | StatusCarga[];
+}
+
+export interface CargasQuimicasPaginadas {
+  data: CargaQuimica[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
 }
 
 export interface CargaQuimicaInput {
