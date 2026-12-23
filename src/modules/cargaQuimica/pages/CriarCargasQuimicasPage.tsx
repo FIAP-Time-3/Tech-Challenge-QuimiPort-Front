@@ -1,3 +1,4 @@
+import CargaFormContent from '@/modules/cargaQuimica/components/form/CargaFormContent';
 import BackButton from '@/shared/components/layout/BackButton';
 import { Title } from '@/shared/components/layout/Title';
 
@@ -20,6 +21,7 @@ const CriarCargasQuimicasPage = () => {
         <p className="text-sm text-muted-foreground">
           O código da carga é gerado automaticamente no registro.
         </p>
+        <CargaFormContent />
       </div>
     </div>
   );
