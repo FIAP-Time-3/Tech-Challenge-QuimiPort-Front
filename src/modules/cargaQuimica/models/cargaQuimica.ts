@@ -1,6 +1,7 @@
 import type {
   StatusCarga,
   TipoDocumento,
+  UnidadeMedida,
 } from '@/infrastructure/backend/dtos/cargaQuimica.dtos';
 
 export type { StatusCarga, TipoDocumento };
@@ -42,7 +43,7 @@ export interface CargaQuimica {
   produtoQuimicoId: number;
   produtoQuimico: ProdutoResumoCarga;
   quantidade: number;
-  unidadeMedida: string;
+  unidadeMedida: UnidadeMedida;
   origem: string;
   destino: string;
   responsavelTecnicoId: number | null;
@@ -79,7 +80,7 @@ export interface CargaQuimicaFiltros {
 export interface CargaQuimicaInput {
   produtoQuimicoId: number;
   quantidade: number;
-  unidadeMedida: string;
+  unidadeMedida: UnidadeMedida;
   origem: string;
   destino: string;
   responsavelTecnicoId: number;

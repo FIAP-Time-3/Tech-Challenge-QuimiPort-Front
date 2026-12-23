@@ -13,6 +13,14 @@ const CriarCargasQuimicasPage = () => {
         </Title>
         <BackButton href="/cargas" />
       </div>
+      <div className="w-full flex flex-col gap-1 bg-card p-4 rounded-md border">
+        <h3 className="text-lg font-semibold text-foreground ">
+          Dados da carga
+        </h3>
+        <p className="text-sm text-muted-foreground">
+          O código da carga é gerado automaticamente no registro.
+        </p>
+      </div>
     </div>
   );
 };

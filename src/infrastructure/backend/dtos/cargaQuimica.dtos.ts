@@ -12,10 +12,19 @@ export type TipoDocumento = 'FISPQ' | 'NOTA_FISCAL';
 
 export type TransicoesResponseDto = StatusCarga[];
 
+export const UnidadeMedida = {
+  QUILOGRAMA: 'kg',
+  TONELADA: 't',
+  LITRO: 'L',
+  METRO_CUBICO: 'm³',
+} as const;
+
+export type UnidadeMedida = (typeof UnidadeMedida)[keyof typeof UnidadeMedida];
+
 export interface CreateOrUpdateCargaQuimicaRequestDto {
   produtoQuimicoId: number;
   quantidade: number;
-  unidadeMedida: string;
+  unidadeMedida: UnidadeMedida;
   origem: string;
   destino: string;
   responsavelTecnicoId: number;
@@ -73,7 +82,7 @@ export interface CargaQuimicaResponseDto {
   produtoQuimicoId: number;
   produtoQuimico: ProdutoResumoDto;
   quantidade: number;
-  unidadeMedida: string;
+  unidadeMedida: UnidadeMedida;
   origem: string;
   destino: string;
   responsavelTecnicoId: number | null;
