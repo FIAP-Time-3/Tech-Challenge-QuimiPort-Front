@@ -3,6 +3,7 @@ import { listAllPages } from '@/infrastructure/backend/listAllPages';
 import { cargaQuimicaApiRoutes } from '@/infrastructure/backend/routes/cargaQuimica.routes';
 import type {
   CargaQuimicaResponseDto,
+  ListCargaQuimicaQueryDto,
   StatusCarga,
   TipoDocumento,
 } from '@/infrastructure/backend/dtos/cargaQuimica.dtos';
@@ -13,8 +14,10 @@ import type {
   CargaQuimica,
   CargaQuimicaInput,
   CargaQuimicaResumo,
+  CargasQuimicasPaginadas,
   DocumentoCarga,
   DocumentoDownload,
+  ListarCargasQuimicasParams,
   MovimentacaoCarga,
   TransicoesCarga,
 } from '@/modules/cargaQuimica/models/cargaQuimica';
@@ -135,9 +138,42 @@ function extrairNomeArquivo(
   return asciiMatch?.[1]?.trim() || fallback;
 }
 
-export async function listarCargasQuimicas(): Promise<CargaQuimica[]> {
-  const data = await listAllPages(cargaQuimicaApiRoutes.findAll);
-  return data.map(paraCargaQuimica);
+export async function listarCargasQuimicas(): Promise<CargaQuimica[]>;
+export async function listarCargasQuimicas(
+  params: ListarCargasQuimicasParams,
+): Promise<CargasQuimicasPaginadas>;
+export async function listarCargasQuimicas(
+  params?: ListarCargasQuimicasParams,
+): Promise<CargaQuimica[] | CargasQuimicasPaginadas> {
+  if (!params) {
+    const data = await listAllPages(cargaQuimicaApiRoutes.findAll);
+    return data.map(paraCargaQuimica);
+  }
+
+  const search = params.search?.trim();
+  const statusList = Array.isArray(params.status)
+    ? params.status
+    : params.status
+      ? [params.status]
+      : [];
+
+  const query: ListCargaQuimicaQueryDto = {
+    ...(params.page !== undefined ? { page: params.page } : {}),
+    ...(params.limit !== undefined ? { limit: params.limit } : {}),
+    ...(params.column ? { column: params.column } : {}),
+    ...(params.order ? { order: params.order } : {}),
+    ...(search ? { search } : {}),
+    ...(statusList.length > 0 ? { status: statusList.join(',') } : {}),
+  };
+
+  const { data } = await cargaQuimicaApiRoutes.findAll(query);
+  return {
+    data: data.data.map(paraCargaQuimica),
+    page: data.page,
+    limit: data.limit,
+    total: data.total,
+    totalPages: data.totalPages,
+  };
 }
 
 export async function buscarCargaQuimica(

@@ -1,6 +1,6 @@
 'use client';
 
-import { Eye, Pencil } from 'lucide-react';
+import { Eye, LoaderCircle, Pencil } from 'lucide-react';
 import Link from 'next/link';
 import type { CargaQuimica } from '@/modules/cargaQuimica/models/cargaQuimica';
 import {
@@ -20,8 +20,8 @@ import { Button } from '@/shared/components/ui/button';
 interface CargaQuimicaTableProps {
   canManage: boolean;
   cargas: CargaQuimica[];
-  filteredCount: number;
   totalCargas: number;
+  loading?: boolean;
   search: string;
   onSearchChange: (value: string) => void;
   statusFilter: StatusCargaFiltro;
@@ -36,8 +36,8 @@ interface CargaQuimicaTableProps {
 function CargaQuimicaTable({
   canManage,
   cargas,
-  filteredCount,
   totalCargas,
+  loading = false,
   search,
   onSearchChange,
   statusFilter,
@@ -156,11 +156,20 @@ function CargaQuimicaTable({
       }
       footer={
         <>
-          <span>
-            Exibindo {cargas.length} de {filteredCount} cargas
-            {hasActiveFilters && filteredCount !== totalCargas
-              ? ` (total: ${totalCargas})`
-              : ''}
+          <span className="inline-flex items-center gap-2">
+            {loading ? (
+              <>
+                <LoaderCircle
+                  aria-hidden="true"
+                  className="size-3.5 motion-safe:animate-spin"
+                />
+                Atualizando resultados...
+              </>
+            ) : (
+              <>
+                Exibindo {cargas.length} de {totalCargas} cargas
+              </>
+            )}
           </span>
           {totalPages > 1 && (
             <div className="flex items-center gap-2">
@@ -168,7 +177,7 @@ function CargaQuimicaTable({
                 type="button"
                 variant="outline"
                 size="sm"
-                disabled={currentPage <= 1}
+                disabled={loading || currentPage <= 1}
                 onClick={() => onPageChange(currentPage - 1)}
               >
                 Anterior
@@ -180,7 +189,7 @@ function CargaQuimicaTable({
                 type="button"
                 variant="outline"
                 size="sm"
-                disabled={currentPage >= totalPages}
+                disabled={loading || currentPage >= totalPages}
                 onClick={() => onPageChange(currentPage + 1)}
               >
                 Próxima

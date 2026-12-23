@@ -1,15 +1,14 @@
 import { api } from '../api';
-import type {
-  PaginatedResponseDto,
-  PaginationQueryDto,
-} from '../dtos/pagination.dtos';
+import type { PaginatedResponseDto } from '../dtos/pagination.dtos';
 import type {
   CargaQuimicaResponseDto,
   CreateDocumentoRequestDto,
   CreateOrUpdateCargaQuimicaRequestDto,
   DocumentoResponseDto,
+  ListCargaQuimicaQueryDto,
   MotivoRequestDto,
   MovimentacaoResponseDto,
+  PaginatedSortQueryDto,
   StatusCarga,
   TransicoesResponseDto,
   UpdateStatusRequestDto,
@@ -24,7 +23,7 @@ export const cargaQuimicaApiRoutes = {
   create: (data: CreateOrUpdateCargaQuimicaRequestDto) => {
     return api.post<CargaQuimicaResponseDto>(baseUrl, data);
   },
-  findAll: (params?: PaginationQueryDto) => {
+  findAll: (params?: ListCargaQuimicaQueryDto) => {
     return api.get<PaginatedResponseDto<CargaQuimicaResponseDto>>(baseUrl, {
       params,
     });
@@ -35,7 +34,7 @@ export const cargaQuimicaApiRoutes = {
   update: (id: number, data: CreateOrUpdateCargaQuimicaRequestDto) => {
     return api.put<CargaQuimicaResponseDto>(`${baseUrl}/${id}`, data);
   },
-  historico: (id: number, params?: PaginationQueryDto) => {
+  historico: (id: number, params?: PaginatedSortQueryDto) => {
     return api.get<PaginatedResponseDto<MovimentacaoResponseDto>>(
       `${baseUrl}/${id}/historico`,
       { params },
