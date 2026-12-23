@@ -6,7 +6,7 @@ import { loginApiRoutes } from '@/infrastructure/backend/routes/login.routes';
 import { Feedback, LoadingState } from '@/shared/components/feedback/Feedback';
 import { Button } from '@/shared/components/ui/button';
 import { clearExplicitLogout } from '@/shared/navigation/navigationFlash.storage';
-import AuthLayout from './AuthLayout';
+import AuthLayout from '@/modules/auth/components/AuthLayout';
 
 export default function AuthSetupRoute({
   firstAccess = false,

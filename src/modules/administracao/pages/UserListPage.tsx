@@ -13,7 +13,7 @@ import DataTable, {
 } from '@/shared/components/data-display/DataTable';
 import { Feedback, LoadingState } from '@/shared/components/feedback/Feedback';
 import { Button } from '@/shared/components/ui/button';
-import type { AdministrationSection } from '../sections';
+import type { AdministrationSection } from '@/modules/administracao/sections';
 
 const columns: DataTableColumn<UserResponseDto>[] = [
   { key: 'name', header: 'Nome', render: (user) => user.name },

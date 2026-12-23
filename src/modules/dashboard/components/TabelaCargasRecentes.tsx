@@ -12,7 +12,9 @@ import DataTable, {
 } from '@/shared/components/data-display/DataTable';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
-import CargaActionButton, { type CargaAction } from './CargaActionButton';
+import CargaActionButton, {
+  type CargaAction,
+} from '@/modules/dashboard/components/CargaActionButton';
 
 interface TabelaCargasRecentesProps {
   loads: CargaQuimicaResumo[];

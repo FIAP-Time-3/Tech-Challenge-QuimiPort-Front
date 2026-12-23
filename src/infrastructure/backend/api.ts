@@ -6,8 +6,11 @@ import {
   saveTokens,
   saveUser,
 } from '@/modules/auth/services/token.storage';
-import { isUserResponse, type UserResponseDto } from './dtos/user.dtos';
-import type { LoginResponseDto } from './dtos/login.dtos';
+import {
+  isUserResponse,
+  type UserResponseDto,
+} from '@/infrastructure/backend/dtos/user.dtos';
+import type { LoginResponseDto } from '@/infrastructure/backend/dtos/login.dtos';
 
 const options = {
   baseURL: process.env.NEXT_PUBLIC_API_URL || '/api',

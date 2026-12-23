@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CargaQuimica } from '../models/cargaQuimica';
-import { mensagemErroCargaQuimica } from '../services/cargaQuimica.errors';
-import { buscarCargaQuimica } from '../services/cargaQuimica.service';
+import { CargaQuimica } from '@/modules/cargaQuimica/models/cargaQuimica';
+import { mensagemErroCargaQuimica } from '@/modules/cargaQuimica/services/cargaQuimica.errors';
+import { buscarCargaQuimica } from '@/modules/cargaQuimica/services/cargaQuimica.service';
 
 export type CargaQuimicaState =
   | { kind: 'loading' }

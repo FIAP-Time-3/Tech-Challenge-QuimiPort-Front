@@ -4,9 +4,9 @@ import { useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
 import { logout } from '@/modules/auth/use-cases/logout';
-import SideNavigation from './SideNavigation';
-import PageHeader from './PageHeader';
-import { MainContent } from './MainContent';
+import SideNavigation from '@/shared/components/layout/SideNavigation';
+import PageHeader from '@/shared/components/layout/PageHeader';
+import { MainContent } from '@/shared/components/layout/MainContent';
 import { getMenuItems } from '@/shared/navigation/menuItems';
 import { syncHashFromHref, useUrlHash } from '@/shared/navigation/useUrlHash';
 

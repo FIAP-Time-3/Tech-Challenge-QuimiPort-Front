@@ -1,13 +1,13 @@
-import { api } from '../api';
+import { api } from '@/infrastructure/backend/api';
 import type {
   PaginatedResponseDto,
   PaginationQueryDto,
-} from '../dtos/pagination.dtos';
+} from '@/infrastructure/backend/dtos/pagination.dtos';
 import type {
   CreateOrUpdateProdutoQuimicoRequestDto,
   ProdutoQuimicoResponseDto,
   RemoveProdutoQuimicoResponseDto,
-} from '../dtos/produtoQuimico.dtos';
+} from '@/infrastructure/backend/dtos/produtoQuimico.dtos';
 
 const baseUrl = 'produtos-quimicos';
 
