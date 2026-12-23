@@ -1,7 +1,7 @@
 'use client';
 
 import { Feedback } from '@/shared/components/feedback/Feedback';
-import { ArrowLeft, Pencil, PowerOff } from 'lucide-react';
+import { Pencil, PowerOff } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Title } from '@/shared/components/layout/Title';

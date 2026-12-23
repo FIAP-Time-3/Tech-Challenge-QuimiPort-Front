@@ -1,9 +1,6 @@
 'use client';
 
 import { Title } from '@/shared/components/layout/Title';
-import { ArrowLeft } from 'lucide-react';
-import { Button } from '@/shared/components/ui/button';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import ProdutoQuimicoForm from '@/modules/produtoQuimico/components/ProdutoQuimicoForm';
 import { criarProdutoQuimico } from '@/modules/produtoQuimico/use-cases/criarProdutoQuimico';
