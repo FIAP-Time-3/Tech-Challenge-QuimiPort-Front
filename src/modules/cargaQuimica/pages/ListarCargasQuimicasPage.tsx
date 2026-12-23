@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
 import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
 import CargaQuimicaTable from '@/modules/cargaQuimica/components/CargaQuimicaTable';
-import type { CargaQuimica } from '@/modules/cargaQuimica/models/cargaQuimica';
+import type { CargasQuimicasPaginadas } from '@/modules/cargaQuimica/models/cargaQuimica';
 import { mensagemErroCargaQuimica } from '@/modules/cargaQuimica/services/cargaQuimica.errors';
 import { listarCargasQuimicas } from '@/modules/cargaQuimica/use-cases/listarCargasQuimicas';
 import type { StatusCargaFiltro } from '@/shared/components/cargas/CargaQuimicaFilters';
@@ -18,25 +18,50 @@ import { Title } from '@/shared/components/layout/Title';
 import { Button } from '@/shared/components/ui/button';
 
 const PAGE_SIZE = 10;
+const SEARCH_DEBOUNCE_MS = 400;
 
 function ListarCargasQuimicasPage() {
   const { role } = useCurrentUser();
   const canManage =
     role === UserRole.ADMINISTRADOR || role === UserRole.OPERADOR;
-  const [cargas, setCargas] = useState<CargaQuimica[]>([]);
+  const [result, setResult] = useState<CargasQuimicasPaginadas | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusCargaFiltro>('TODOS');
   const [page, setPage] = useState(1);
 
   useEffect(() => {
+    const trimmed = search.trim();
+    if (trimmed === debouncedSearch) return;
+
+    const timer = window.setTimeout(() => {
+      setLoadError('');
+      setLoading(true);
+      setDebouncedSearch(trimmed);
+      setPage(1);
+    }, SEARCH_DEBOUNCE_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [search, debouncedSearch]);
+
+  useEffect(() => {
     let isEffectActive = true;
 
-    listarCargasQuimicas()
+    listarCargasQuimicas({
+      page,
+      limit: PAGE_SIZE,
+      column: 'updatedAt',
+      order: 'desc',
+      search: debouncedSearch || undefined,
+      status: statusFilter === 'TODOS' ? undefined : statusFilter,
+    })
       .then((data) => {
-        if (isEffectActive) setCargas(data);
+        if (isEffectActive) setResult(data);
       })
       .catch((error: unknown) => {
         if (isEffectActive)
@@ -54,7 +79,7 @@ function ListarCargasQuimicasPage() {
     return () => {
       isEffectActive = false;
     };
-  }, [attempt]);
+  }, [page, debouncedSearch, statusFilter, attempt]);
 
   function handleRetry() {
     setLoadError('');
@@ -62,43 +87,31 @@ function ListarCargasQuimicasPage() {
     setAttempt((value) => value + 1);
   }
 
-  function handleSearchChange(value: string) {
-    setSearch(value);
-    setPage(1);
-  }
-
   function handleStatusFilterChange(value: StatusCargaFiltro) {
+    setLoadError('');
+    setLoading(true);
+    setDebouncedSearch(search.trim());
     setStatusFilter(value);
     setPage(1);
   }
 
+  function handlePageChange(nextPage: number) {
+    setLoadError('');
+    setLoading(true);
+    setPage(nextPage);
+  }
+
   function handleClearFilters() {
+    setLoadError('');
+    setLoading(true);
     setSearch('');
+    setDebouncedSearch('');
     setStatusFilter('TODOS');
     setPage(1);
   }
 
-  const normalizedSearch = search.trim().toLocaleLowerCase('pt-BR');
   const hasActiveFilters =
-    normalizedSearch.length > 0 || statusFilter !== 'TODOS';
-
-  const filteredCargas = cargas.filter((carga) => {
-    const matchesStatus =
-      statusFilter === 'TODOS' || carga.statusCarga === statusFilter;
-    if (!matchesStatus) return false;
-    if (!normalizedSearch) return true;
-
-    return `${carga.codigo} ${carga.produtoQuimico.nome}`
-      .toLocaleLowerCase('pt-BR')
-      .includes(normalizedSearch);
-  });
-
-  const totalPages = Math.max(1, Math.ceil(filteredCargas.length / PAGE_SIZE));
-  const currentPage = Math.min(page, totalPages);
-  const paginatedCargas = filteredCargas.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE,
-  );
+    debouncedSearch.length > 0 || statusFilter !== 'TODOS';
 
   return (
     <>
@@ -119,25 +132,25 @@ function ListarCargasQuimicasPage() {
         Cargas químicas
       </Title>
 
-      {loading && <LoadingState>Carregando cargas químicas...</LoadingState>}
-      {!loading && loadError && (
-        <ErrorState message={loadError} onRetry={handleRetry} />
+      {!result && loading && (
+        <LoadingState>Carregando cargas químicas...</LoadingState>
       )}
-      {!loading && !loadError && (
+      {loadError && <ErrorState message={loadError} onRetry={handleRetry} />}
+      {result && !loadError && (
         <CargaQuimicaTable
           canManage={canManage}
-          cargas={paginatedCargas}
-          filteredCount={filteredCargas.length}
-          totalCargas={cargas.length}
+          cargas={result.data}
+          totalCargas={result.total}
+          loading={loading}
           search={search}
-          onSearchChange={handleSearchChange}
+          onSearchChange={setSearch}
           statusFilter={statusFilter}
           onStatusFilterChange={handleStatusFilterChange}
           hasActiveFilters={hasActiveFilters}
           onClearFilters={handleClearFilters}
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={setPage}
+          currentPage={result.page}
+          totalPages={result.totalPages}
+          onPageChange={handlePageChange}
         />
       )}
     </>

@@ -3,21 +3,24 @@
 import axios from 'axios';
 import { Boxes, CircleAlert, FlaskConical, Ship } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type {
-  CargaQuimicaResponseDto,
-  StatusCarga,
-} from '@/infrastructure/backend/dtos/cargaQuimica.dtos';
+import type { StatusCarga } from '@/infrastructure/backend/dtos/cargaQuimica.dtos';
 import { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
-import { listAllPages } from '@/infrastructure/backend/listAllPages';
 import { cargaQuimicaApiRoutes } from '@/infrastructure/backend/routes/cargaQuimica.routes';
 import { produtoQuimicoApiRoutes } from '@/infrastructure/backend/routes/produtoQuimico.routes';
 import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
-import type { CargaQuimicaResumo } from '@/modules/cargaQuimica/models/cargaQuimica';
+import type {
+  CargaQuimica,
+  CargaQuimicaResumo,
+  CargasQuimicasPaginadas,
+} from '@/modules/cargaQuimica/models/cargaQuimica';
+import { mensagemErroCargaQuimica } from '@/modules/cargaQuimica/services/cargaQuimica.errors';
 import {
   estilosStatusCarga,
+  paraCargaQuimica,
   paraCargaQuimicaResumo,
   rotulosStatusCarga,
 } from '@/modules/cargaQuimica/services/cargaQuimica.service';
+import { listarCargasQuimicas } from '@/modules/cargaQuimica/use-cases/listarCargasQuimicas';
 import type { CargaAction } from '@/modules/dashboard/components/CargaActionButton';
 import TabelaCargasRecentes from '@/modules/dashboard/components/TabelaCargasRecentes';
 import type { StatusCargaFiltro } from '@/shared/components/cargas/CargaQuimicaFilters';
@@ -25,7 +28,11 @@ import ActivityChartCard from '@/shared/components/data-display/ActivityChartCar
 import MetricGrid, {
   type MetricItem,
 } from '@/shared/components/data-display/MetricGrid';
-import { Feedback, LoadingState } from '@/shared/components/feedback/Feedback';
+import {
+  ErrorState,
+  Feedback,
+  LoadingState,
+} from '@/shared/components/feedback/Feedback';
 import { Title } from '@/shared/components/layout/Title';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
@@ -36,6 +43,9 @@ import {
   CardTitle,
 } from '@/shared/components/ui/card';
 
+const RECENT_LOADS_LIMIT = 10;
+const SEARCH_DEBOUNCE_MS = 400;
+
 const statusEntries = Object.entries(rotulosStatusCarga) as [
   StatusCarga,
   string,
@@ -43,14 +53,20 @@ const statusEntries = Object.entries(rotulosStatusCarga) as [
 
 function DashboardPage() {
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusCargaFiltro>('TODOS');
   const [actionSuccess, setActionSuccess] = useState('');
-  const [data, setData] = useState<{
-    loads: CargaQuimicaResponseDto[];
+  const [summaryData, setSummaryData] = useState<{
+    loads: CargaQuimica[];
     totalProdutos: number | null;
   } | null>(null);
+  const [recentResult, setRecentResult] =
+    useState<CargasQuimicasPaginadas | null>(null);
+  const [tableLoading, setTableLoading] = useState(true);
+  const [tableError, setTableError] = useState('');
   const [hasLoadError, setHasLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [tableAttempt, setTableAttempt] = useState(0);
   const user = useCurrentUser();
   const canManageLoads =
     user.role === UserRole.ADMINISTRADOR || user.role === UserRole.OPERADOR;
@@ -58,7 +74,7 @@ function DashboardPage() {
   useEffect(() => {
     let isEffectActive = true;
     Promise.all([
-      listAllPages(cargaQuimicaApiRoutes.findAll),
+      listarCargasQuimicas(),
       produtoQuimicoApiRoutes.findAll({ limit: 1 }).catch((error: unknown) => {
         if (axios.isAxiosError(error) && error.response?.status === 403)
           return null;
@@ -67,7 +83,7 @@ function DashboardPage() {
     ])
       .then(([loads, products]) => {
         if (isEffectActive)
-          setData({
+          setSummaryData({
             loads,
             totalProdutos: products?.data.total ?? null,
           });
@@ -80,6 +96,53 @@ function DashboardPage() {
     };
   }, [attempt]);
 
+  useEffect(() => {
+    const trimmed = search.trim();
+    if (trimmed === debouncedSearch) return;
+
+    const timer = window.setTimeout(() => {
+      setTableError('');
+      setTableLoading(true);
+      setDebouncedSearch(trimmed);
+    }, SEARCH_DEBOUNCE_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [search, debouncedSearch]);
+
+  useEffect(() => {
+    let isEffectActive = true;
+
+    listarCargasQuimicas({
+      page: 1,
+      limit: RECENT_LOADS_LIMIT,
+      column: 'updatedAt',
+      order: 'desc',
+      search: debouncedSearch || undefined,
+      status: statusFilter === 'TODOS' ? undefined : statusFilter,
+    })
+      .then((result) => {
+        if (isEffectActive) setRecentResult(result);
+      })
+      .catch((error: unknown) => {
+        if (isEffectActive)
+          setTableError(
+            mensagemErroCargaQuimica(
+              error,
+              'Não foi possível carregar as cargas recentes.',
+            ),
+          );
+      })
+      .finally(() => {
+        if (isEffectActive) setTableLoading(false);
+      });
+
+    return () => {
+      isEffectActive = false;
+    };
+  }, [debouncedSearch, statusFilter, attempt, tableAttempt]);
+
   async function handleLoadAction(
     load: CargaQuimicaResumo,
     action: CargaAction,
@@ -90,15 +153,19 @@ function DashboardPage() {
       const { data: updated } = await cargaQuimicaApiRoutes[action](load.id, {
         motivo: reason,
       });
-      setData(
+      const updatedCarga = paraCargaQuimica(updated);
+      setSummaryData(
         (current) =>
           current && {
             ...current,
             loads: current.loads.map((item) =>
-              item.id === updated.id ? updated : item,
+              item.id === updatedCarga.id ? updatedCarga : item,
             ),
           },
       );
+      setTableError('');
+      setTableLoading(true);
+      setTableAttempt((value) => value + 1);
       setActionSuccess(
         `Carga ${load.code} ${action === 'bloquear' ? 'bloqueada' : 'cancelada'}.`,
       );
@@ -115,12 +182,28 @@ function DashboardPage() {
     }
   }
 
+  function handleStatusFilterChange(value: StatusCargaFiltro) {
+    setTableError('');
+    setTableLoading(true);
+    setDebouncedSearch(search.trim());
+    setStatusFilter(value);
+  }
+
   function handleClearFilters() {
+    setTableError('');
+    setTableLoading(true);
     setSearch('');
+    setDebouncedSearch('');
     setStatusFilter('TODOS');
   }
 
-  const loads = data?.loads ?? [];
+  function handleTableRetry() {
+    setTableError('');
+    setTableLoading(true);
+    setTableAttempt((value) => value + 1);
+  }
+
+  const loads = summaryData?.loads ?? [];
   const activeLoads = loads.filter(
     (load) => !['FINALIZADA', 'CANCELADA'].includes(load.statusCarga),
   );
@@ -135,10 +218,13 @@ function DashboardPage() {
     },
     {
       label: 'Produtos cadastrados',
-      value: data?.totalProdutos == null ? '—' : String(data.totalProdutos),
+      value:
+        summaryData?.totalProdutos == null
+          ? '—'
+          : String(summaryData.totalProdutos),
       change: '',
       detail:
-        data?.totalProdutos == null
+        summaryData?.totalProdutos == null
           ? 'Sem permissão para consultar produtos'
           : 'Total no catálogo',
       icon: FlaskConical,
@@ -165,22 +251,13 @@ function DashboardPage() {
       tone: 'bg-destructive/10 text-destructive',
     },
   ];
-  const recentLoads = [...loads]
-    .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
-    .map(paraCargaQuimicaResumo);
-  const normalizedSearch = search.trim().toLocaleLowerCase('pt-BR');
-  const hasActiveFilters =
-    normalizedSearch.length > 0 || statusFilter !== 'TODOS';
-  const filteredLoads = recentLoads.filter((load) => {
-    const matchesStatus =
-      statusFilter === 'TODOS' || load.statusCode === statusFilter;
-    if (!matchesStatus) return false;
-    if (!normalizedSearch) return true;
 
-    return `${load.code} ${load.product} ${load.destino} ${load.status}`
-      .toLocaleLowerCase('pt-BR')
-      .includes(normalizedSearch);
-  });
+  const recentLoads = (recentResult?.data ?? []).map(paraCargaQuimicaResumo);
+  const hasActiveFilters =
+    debouncedSearch.length > 0 || statusFilter !== 'TODOS';
+  const isInitialLoading =
+    !summaryData || (!recentResult && tableLoading && !tableError);
+
   const days = Array.from({ length: 7 }, (_, index) => {
     const date = new Date();
     date.setHours(0, 0, 0, 0);
@@ -213,14 +290,17 @@ function DashboardPage() {
           <Button
             onClick={() => {
               setHasLoadError(false);
-              setData(null);
+              setTableError('');
+              setSummaryData(null);
+              setRecentResult(null);
+              setTableLoading(true);
               setAttempt((value) => value + 1);
             }}
           >
             Tentar novamente
           </Button>
         </div>
-      ) : !data ? (
+      ) : isInitialLoading ? (
         <LoadingState>Carregando operações...</LoadingState>
       ) : (
         <>
@@ -266,13 +346,17 @@ function DashboardPage() {
           {actionSuccess && (
             <Feedback variant="success">{actionSuccess}</Feedback>
           )}
+          {tableError && (
+            <ErrorState message={tableError} onRetry={handleTableRetry} />
+          )}
           <TabelaCargasRecentes
-            loads={filteredLoads}
-            totalLoads={recentLoads.length}
+            loads={recentLoads}
+            totalLoads={recentResult?.total ?? 0}
+            loading={tableLoading}
             search={search}
             onSearchChange={setSearch}
             statusFilter={statusFilter}
-            onStatusFilterChange={setStatusFilter}
+            onStatusFilterChange={handleStatusFilterChange}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={handleClearFilters}
             onAction={canManageLoads ? handleLoadAction : undefined}
