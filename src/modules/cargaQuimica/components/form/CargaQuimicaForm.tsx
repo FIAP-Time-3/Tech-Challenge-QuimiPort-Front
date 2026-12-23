@@ -8,6 +8,7 @@ import { Input } from '@/shared/components/ui/input';
 import ProdutoQuimicoSelect from '@/modules/cargaQuimica/components/form/ProdutoQuimicoSelect';
 import ResponsavelTecnicoSelect from '@/modules/cargaQuimica/components/form/ResponsavelTecnicoSelect';
 import UnidadeMedidaSelect from '@/modules/cargaQuimica/components/form/UnidadeMedidaSelect';
+import { Button } from '@/shared/components/ui/button';
 
 // Fica dentro do CargaFormProvider, por isso pode usar useCargaForm()
 const CargaQuimicaForm = () => {
@@ -97,6 +98,23 @@ const CargaQuimicaForm = () => {
           ).inputProps}
         />
       </CargaFormField>
+
+      <div className="mt-6 border border-border col-span-2" />
+      {/* Actions buttons*/}
+      <div className="col-span-2 flex justify-end gap-4">
+        <Button
+          type="button"
+          variant="outline"
+          disabled={saving}
+          onClick={() => window.history.back()}
+        >
+          Cancelar
+        </Button>
+
+        <Button type="submit" pending={saving}>
+          {saving ? 'Registrando...' : 'Registrar carga'}
+        </Button>
+      </div>
     </form>
   );
 };
