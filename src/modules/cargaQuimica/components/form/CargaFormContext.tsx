@@ -1,5 +1,7 @@
 'use client';
 
+import { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
+import { useCurrentUser } from '@/modules/auth/hooks/useCurrentUser';
 import { CargaQuimicaInput } from '@/modules/cargaQuimica/models/cargaQuimica';
 // Contexto do formulário de criação de cargas químicas
 import {
@@ -55,8 +57,13 @@ export const CargaFormProvider: FC<CargaFormProviderProps> = ({
   children,
   onSubmit,
 }) => {
-  const [formValues, setFormValues] =
-    useState<CargaQuimicaFormValues>(valoresVazios);
+  const { id, role } = useCurrentUser();
+  // o Operador já começa como responsável técnico da carga que registra
+  const [formValues, setFormValues] = useState<CargaQuimicaFormValues>(() =>
+    role === UserRole.OPERADOR && id !== null
+      ? { ...valoresVazios, responsavelTecnicoId: String(id) }
+      : valoresVazios,
+  );
   const [errors, setErrors] = useState<Erros>({});
   const [saving, setSaving] = useState(false);
   const [submitError, setSubmitError] = useState('');
