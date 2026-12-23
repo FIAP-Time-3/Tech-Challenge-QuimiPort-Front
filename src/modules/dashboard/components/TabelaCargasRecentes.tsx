@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, LoaderCircle } from 'lucide-react';
 import Link from 'next/link';
 import type { CargaQuimicaResumo } from '@/modules/cargaQuimica/models/cargaQuimica';
 import { estilosStatusCarga } from '@/modules/cargaQuimica/services/cargaQuimica.service';
@@ -19,6 +19,7 @@ import CargaActionButton, {
 interface TabelaCargasRecentesProps {
   loads: CargaQuimicaResumo[];
   totalLoads: number;
+  loading?: boolean;
   search: string;
   onSearchChange: (value: string) => void;
   statusFilter: StatusCargaFiltro;
@@ -47,6 +48,7 @@ function LoadStatus({
 function TabelaCargasRecentes({
   loads,
   totalLoads,
+  loading = false,
   search,
   onSearchChange,
   statusFilter,
@@ -169,8 +171,20 @@ function TabelaCargasRecentes({
         }
         footer={
           <>
-            <span>
-              Exibindo {loads.length} de {totalLoads} cargas
+            <span className="inline-flex items-center gap-2">
+              {loading ? (
+                <>
+                  <LoaderCircle
+                    aria-hidden="true"
+                    className="size-3.5 motion-safe:animate-spin"
+                  />
+                  Atualizando resultados...
+                </>
+              ) : (
+                <>
+                  Exibindo {loads.length} de {totalLoads} cargas
+                </>
+              )}
             </span>
             <Link
               href="/cargas"

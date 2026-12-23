@@ -31,14 +31,14 @@ function CargaQuimicaFilters({
 }: CargaQuimicaFiltersProps) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
-      <div className="relative sm:w-72">
+      <div className="relative sm:w-80">
         <Search
           className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
           aria-hidden="true"
         />
         <Input
           aria-label="Buscar cargas"
-          placeholder="Buscar por código ou produto..."
+          placeholder="Buscar por produto, nº ONU, origem ou destino..."
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
           className="h-9 bg-background pl-9"

@@ -6,6 +6,7 @@ export interface LoginFlashState {
 
 const loginFlashStorageKey = 'quimiport.login-flash';
 const productMessageStorageKey = 'quimiport.product-message';
+const cargaMessageStorageKey = 'quimiport.carga-message';
 
 let explicitLogoutPending = false;
 
@@ -78,8 +79,6 @@ export function clearProductMessage(): void {
     // Ignore storage errors in restricted browsing modes.
   }
 }
-
-const cargaMessageStorageKey = 'quimiport.carga-message';
 
 export function setCargaMessage(message: string): void {
   if (typeof window === 'undefined') return;

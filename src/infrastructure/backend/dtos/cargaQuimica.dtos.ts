@@ -1,3 +1,5 @@
+import type { PaginationQueryDto } from '@/infrastructure/backend/dtos/pagination.dtos';
+
 export type StatusCarga =
   | 'CADASTRADA'
   | 'EM_PREPARACAO'
@@ -9,6 +11,31 @@ export type StatusCarga =
   | 'CANCELADA';
 
 export type TipoDocumento = 'FISPQ' | 'NOTA_FISCAL';
+
+export type CargaQuimicaSortColumn =
+  | 'id'
+  | 'produtoQuimicoId'
+  | 'quantidade'
+  | 'unidadeMedida'
+  | 'origem'
+  | 'destino'
+  | 'responsavelTecnicoId'
+  | 'dataEntrada'
+  | 'statusCarga'
+  | 'classeRiscoONU'
+  | 'createdAt'
+  | 'updatedAt';
+
+export interface PaginatedSortQueryDto extends PaginationQueryDto {
+  column?: string;
+  order?: 'asc' | 'desc';
+  search?: string;
+}
+
+export interface ListCargaQuimicaQueryDto extends PaginatedSortQueryDto {
+  column?: CargaQuimicaSortColumn;
+  status?: string;
+}
 
 export type TransicoesResponseDto = StatusCarga[];
 

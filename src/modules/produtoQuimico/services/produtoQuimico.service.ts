@@ -11,9 +11,9 @@ function paraProdutoQuimico(data: ProdutoQuimicoResponseDto): ProdutoQuimico {
   return {
     id: data.id,
     nome: data.nome,
+    numeroONU: data.numeroONU,
     descricao: data.descricao ?? '',
     classeRisco: data.classeRisco,
-    numeroONU: data.numeroONU ?? '',
     status: data.status,
     createdAt: data.createdAt,
     updatedAt: data.updatedAt,

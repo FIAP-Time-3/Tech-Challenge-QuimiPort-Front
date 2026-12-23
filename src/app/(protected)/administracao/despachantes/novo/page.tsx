@@ -1,0 +1,17 @@
+import { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
+import ProtectedRoute from '@/modules/auth/components/ProtectedRoute';
+import UserFormPage from '@/modules/administracao/pages/UserFormPage';
+import {
+  administrationSectionsByRole,
+  allowedRolesBySection,
+} from '@/modules/administracao/sections';
+
+const role = UserRole.DESPACHANTE;
+
+export default function Page() {
+  return (
+    <ProtectedRoute allowedRoles={allowedRolesBySection[role]}>
+      <UserFormPage section={administrationSectionsByRole[role]} />
+    </ProtectedRoute>
+  );
+}
