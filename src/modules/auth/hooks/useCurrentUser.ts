@@ -23,7 +23,7 @@ function getServerSnapshot(): string | null {
 }
 
 function formatCurrentUser(user: UserResponseDto | null) {
-  if (!user) return { name: 'Usuário', role: null, initials: 'U' };
+  if (!user) return { id: null, name: 'Usuário', role: null, initials: 'U' };
   const name = user.name || user.email;
   const words = name.trim().split(/\s+/u);
   const initials = (
@@ -31,7 +31,7 @@ function formatCurrentUser(user: UserResponseDto | null) {
       ? words[0][0] + words[words.length - 1][0]
       : name.slice(0, 2)
   ).toLocaleUpperCase('pt-BR');
-  return { name, role: user.role, initials };
+  return { id: user.id, name, role: user.role, initials };
 }
 
 export function getCurrentUser() {

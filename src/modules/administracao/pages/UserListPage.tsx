@@ -17,7 +17,7 @@ import DataTable, {
 import { Feedback, LoadingState } from '@/shared/components/feedback/Feedback';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
-import type { AdministrationSection } from '../sections';
+import type { AdministrationSection } from '@/modules/administracao/sections';
 
 const newUserLabelByRole: Record<UserRole, string> = {
   [UserRole.ADMINISTRADOR]: 'Novo administrador',

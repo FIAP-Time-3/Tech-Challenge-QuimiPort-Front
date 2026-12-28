@@ -7,8 +7,8 @@ import { Feedback } from '@/shared/components/feedback/Feedback';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
-import AuthLayout from '../components/AuthLayout';
-import PasswordField from '../components/PasswordField';
+import AuthLayout from '@/modules/auth/components/AuthLayout';
+import PasswordField from '@/modules/auth/components/PasswordField';
 import { login } from '@/modules/auth/use-cases/login';
 import {
   clearExplicitLogout,

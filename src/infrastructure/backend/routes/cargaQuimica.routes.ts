@@ -1,5 +1,5 @@
-import { api } from '../api';
-import type { PaginatedResponseDto } from '../dtos/pagination.dtos';
+import { api } from '@/infrastructure/backend/api';
+import type { PaginatedResponseDto } from '@/infrastructure/backend/dtos/pagination.dtos';
 import type {
   CargaQuimicaResponseDto,
   CreateDocumentoRequestDto,
@@ -12,7 +12,7 @@ import type {
   StatusCarga,
   TransicoesResponseDto,
   UpdateStatusRequestDto,
-} from '../dtos/cargaQuimica.dtos';
+} from '@/infrastructure/backend/dtos/cargaQuimica.dtos';
 
 const baseUrl = 'cargas-quimicas';
 

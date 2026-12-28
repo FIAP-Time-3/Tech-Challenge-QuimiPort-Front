@@ -4,7 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { X } from 'lucide-react';
-import { BrandLogo } from './BrandLogo';
+import { BrandLogo } from '@/shared/components/layout/BrandLogo';
 import { Button } from '@/shared/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/shared/components/ui/sheet';
 
