@@ -77,6 +77,8 @@ import { Button } from '@/shared/components/ui/button';
 import { Button } from '../../../shared/components/ui/button';
 ```
 
+Imports relativos (`./` e `../`) são bloqueados pelo ESLint (`no-restricted-imports`).
+
 ## 3. Como criar uma página
 
 Daqui em diante, vamos criar a tela **Terminais**, em `/terminais`. O exemplo é fictício: esse endpoint não existe no nosso backend. Troque "terminal" pelo assunto da sua task.
@@ -233,15 +235,15 @@ Use sempre o `api` do projeto, nunca `fetch` ou um `axios` novo. O tipo entre `<
 
 ```ts
 // src/infrastructure/backend/routes/terminal.routes.ts
-import { api } from '../api';
+import { api } from '@/infrastructure/backend/api';
 import type {
   PaginatedResponseDto,
   PaginationQueryDto,
-} from '../dtos/pagination.dtos';
+} from '@/infrastructure/backend/dtos/pagination.dtos';
 import type {
   CreateTerminalRequestDto,
   TerminalResponseDto,
-} from '../dtos/terminal.dtos';
+} from '@/infrastructure/backend/dtos/terminal.dtos';
 
 const baseUrl = 'terminais';
 

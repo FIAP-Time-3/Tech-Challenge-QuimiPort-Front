@@ -1,4 +1,4 @@
-import { Input } from '../ui/input';
+import { Input } from '@/shared/components/ui/input';
 import {
   Select,
   SelectContent,
@@ -7,7 +7,7 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '../ui/select';
+} from '@/shared/components/ui/select';
 const items = [
   { label: 'Apple', value: 'apple' },
   { label: 'Banana', value: 'banana' },

@@ -1,7 +1,7 @@
 import type {
   PaginatedResponseDto,
   PaginationQueryDto,
-} from './pagination.dtos';
+} from '@/infrastructure/backend/dtos/pagination.dtos';
 
 export const UserRole = {
   ADMINISTRADOR: 'ADMINISTRADOR',

@@ -1,7 +1,7 @@
 import type {
   PaginatedResponseDto,
   PaginationQueryDto,
-} from './dtos/pagination.dtos';
+} from '@/infrastructure/backend/dtos/pagination.dtos';
 
 export async function listAllPages<T>(
   fetchPage: (

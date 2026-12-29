@@ -36,6 +36,10 @@
     "source.fixAll.eslint": "explicit"
   },
 
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "javascript.preferences.importModuleSpecifier": "non-relative",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+
   "prettier.configPath": ".prettierrc",
   "js/ts.tsdk.path": "node_modules/typescript/lib"
 }

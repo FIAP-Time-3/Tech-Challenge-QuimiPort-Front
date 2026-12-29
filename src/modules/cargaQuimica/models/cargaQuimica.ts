@@ -2,7 +2,10 @@ import type {
   CargaQuimicaSortColumn,
   StatusCarga,
   TipoDocumento,
+  UnidadeMedida,
 } from '@/infrastructure/backend/dtos/cargaQuimica.dtos';
+
+import type { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
 
 export type { CargaQuimicaSortColumn, StatusCarga, TipoDocumento };
 
@@ -18,6 +21,13 @@ export interface ResponsavelTecnicoCarga {
   id: number;
   name: string;
   email: string;
+}
+
+// Usuário que pode ser escolhido como responsável técnico no cadastro da carga
+export interface ResponsavelTecnicoOpcao {
+  id: number;
+  name: string;
+  role: UserRole;
 }
 
 export interface DocumentoCarga {
@@ -43,7 +53,7 @@ export interface CargaQuimica {
   produtoQuimicoId: number;
   produtoQuimico: ProdutoResumoCarga;
   quantidade: number;
-  unidadeMedida: string;
+  unidadeMedida: UnidadeMedida;
   origem: string;
   destino: string;
   responsavelTecnicoId: number | null;
@@ -97,7 +107,7 @@ export interface CargasQuimicasPaginadas {
 export interface CargaQuimicaInput {
   produtoQuimicoId: number;
   quantidade: number;
-  unidadeMedida: string;
+  unidadeMedida: UnidadeMedida;
   origem: string;
   destino: string;
   responsavelTecnicoId: number;

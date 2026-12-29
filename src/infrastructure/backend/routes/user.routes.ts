@@ -1,4 +1,4 @@
-import { api, authApi } from '../api';
+import { api, authApi } from '@/infrastructure/backend/api';
 import type {
   CreateFirstAdminRequestDto,
   CreateUserRequestDto,
@@ -8,8 +8,8 @@ import type {
   UpdateUserRequestDto,
   UserPasswordResetDto,
   UserResponseDto,
-} from '../dtos/user.dtos';
-import { UserRole } from '../dtos/user.dtos';
+} from '@/infrastructure/backend/dtos/user.dtos';
+import { UserRole } from '@/infrastructure/backend/dtos/user.dtos';
 
 const pathsByRole: Record<UserRole, string> = {
   [UserRole.ADMINISTRADOR]: 'administradores',

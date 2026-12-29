@@ -1,14 +1,12 @@
 'use client';
 
 import { Title } from '@/shared/components/layout/Title';
-import { ArrowLeft } from 'lucide-react';
-import { Button } from '@/shared/components/ui/button';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import ProdutoQuimicoForm from '@/modules/produtoQuimico/components/ProdutoQuimicoForm';
 import { criarProdutoQuimico } from '@/modules/produtoQuimico/use-cases/criarProdutoQuimico';
 import type { ProdutoQuimicoInput } from '@/modules/produtoQuimico/models/produtoQuimico';
 import { setProductMessage } from '@/shared/navigation/navigationFlash.storage';
+import BackButton from '@/shared/components/layout/BackButton';
 
 function CriarProdutoQuimicoPage() {
   const router = useRouter();
@@ -23,14 +21,7 @@ function CriarProdutoQuimicoPage() {
     <>
       <Title
         eyebrow="Produtos químicos"
-        actions={
-          <Button asChild variant="outline">
-            <Link href="/produtos">
-              <ArrowLeft aria-hidden="true" />
-              Voltar
-            </Link>
-          </Button>
-        }
+        actions={<BackButton href="/produtos" />}
         description="Informe os dados do produto e sua classe de risco."
       >
         Cadastrar produto

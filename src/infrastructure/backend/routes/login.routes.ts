@@ -1,10 +1,10 @@
-import { authApi, establishSession } from '../api';
+import { authApi, establishSession } from '@/infrastructure/backend/api';
 import type {
   LoginRequestDto,
   LoginResponseDto,
   RefreshRequestDto,
   SetupResponseDto,
-} from '../dtos/login.dtos';
+} from '@/infrastructure/backend/dtos/login.dtos';
 
 const baseUrl = 'login';
 
